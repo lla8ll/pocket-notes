@@ -99,3 +99,11 @@ python3 -m venv .venv
 ## التوافق والعمل دون اتصال
 
 يستهدف التطبيق متصفحات حديثة. العمل دون اتصال يتطلب HTTPS أو localhost، وتحميلًا متصلًا مكتملًا أول مرة. الخط والأيقونات محليان ولا يحتاجان خدمة خارجية أثناء الاستخدام. تراخيص المكونات المضمّنة موجودة في `public/licenses/`. هذه النسخة مشروع ويب/PWA ولا تستخدم Capacitor أو Xcode.
+
+## تطبيق أندرويد (APK)
+
+الموقع منشور على Vercel: https://pocket-notes-3bot-ai.vercel.app
+
+يُبنى ملف APK عبر Trusted Web Activity (Bubblewrap) مثل تطبيق رفيقي: ملف `twa-manifest.json` يعرّف التطبيق (`com.threebot.pocketnotes`)، وworkflow ‏`.github/workflows/android-twa.yml` يبنيه في GitHub Actions عند التشغيل اليدوي أو عند تغيير ملفات الأندرويد على `main`. الناتج artifact باسم `pocket-notes-android-debug` يحتوي `app-release-signed.apk` للتثبيت المباشر و`app-release-bundle.aab` لمتجر Google Play مستقبلًا.
+
+النسخة الحالية موقعة بمفتاح تجريبي يُولّد داخل CI، فهي للتوزيع المباشر لا للمتجر، وقد يظهر شريط العنوان مؤقتًا حتى تُنشر بصمة مفتاح التوقيع النهائي في `public/.well-known/assetlinks.json`. سياسة الخصوصية على `/privacy.html`.
