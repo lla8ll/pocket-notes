@@ -22,3 +22,10 @@ secrets*.json
 .cache/
 __pycache__/
 .venv/
+
+# Android TWA build outputs and signing material.
+android.keystore
+app-release-signed.apk
+app-release-bundle.aab
+app/build/
+.gradle/

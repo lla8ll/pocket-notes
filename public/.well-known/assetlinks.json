@@ -1,0 +1,1 @@
+[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.threebot.pocketnotes","sha256_cert_fingerprints":["REPLACE_WITH_SHA256_FINGERPRINT_FROM_PLAY_CONSOLE_OR_SIGNING_KEY"]}}]
