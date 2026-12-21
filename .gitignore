@@ -29,3 +29,9 @@ app-release-signed.apk
 app-release-bundle.aab
 app/build/
 .gradle/
+
+# Local signing material
+*.keystore
+*.jks
+*.p12
+*.pfx
