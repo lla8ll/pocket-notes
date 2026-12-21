@@ -11,6 +11,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/lla8ll/pocket-notes/pages.yml?branch=main&style=flat-square&label=CI)](https://github.com/lla8ll/pocket-notes/actions)
 [![PWA](https://img.shields.io/badge/PWA-قابل_للتثبيت-4c8bf5?style=flat-square)](https://pkt-notes.vercel.app)
 [![الخصوصية](https://img.shields.io/badge/البيانات-على_جهازك_فقط-2e7d32?style=flat-square)](https://pkt-notes.vercel.app/privacy.html)
+[![الترخيص](https://img.shields.io/badge/License-MIT-765033?style=flat-square)](LICENSE)
 
 [**افتح التطبيق**](https://pkt-notes.vercel.app) · [سياسة الخصوصية](https://pkt-notes.vercel.app/privacy.html) · [الإبلاغ عن مشكلة](https://github.com/lla8ll/pocket-notes/issues)
 
@@ -175,6 +176,10 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 - [docs/DELIVERY.md](docs/DELIVERY.md) و[docs/VALIDATION.md](docs/VALIDATION.md): سجلات تاريخية من سبتمبر 2026.
 - لقطات الواجهة في `docs/screenshots/`.
+
+## الترخيص
+
+هذا المشروع مرخّص تحت [ترخيص MIT](LICENSE) © 2026 عبدالله عياش (3bot).
 
 ---
 
