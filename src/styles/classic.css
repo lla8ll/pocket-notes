@@ -396,3 +396,4 @@ button, h1, .toolbar, .note-date { -webkit-user-select: none; user-select: none;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+.transfer-button { padding: 2px 1px; background: none; border: 0; cursor: pointer; }

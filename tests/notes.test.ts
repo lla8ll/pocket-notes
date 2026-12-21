@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { activeNotes, applyNoteAction, DAY_MS, decodeNotes, deletedNotes, encodeNotes, getPreview,
   getTitle, isExpired, purgeExpired, remainingDays, remainingLabel, RETENTION_MS, sortNotes, STORAGE_KEY } from '../src/utils/notes.ts';
 import type { Note } from '../src/utils/notes.ts';
-import { readNotebook, writeNotebook } from '../src/utils/storage.ts';
+import { mergeNotebook, readNotebook, writeNotebook } from '../src/utils/storage.ts';
 import { copyNote, shareNote } from '../src/utils/sharing.ts';
 
 const first: Note = { id: 'a', content: 'First\nA second line', createdAt: '2026-09-09T09:00:00Z', updatedAt: '2026-09-09T09:00:00Z', deletedAt: null, isPinned: false };
@@ -265,4 +265,15 @@ test('clipboard success copies exact text and missing or denied clipboard offers
   }
   assert.equal(await copyNote('Text', {}), 'manual');
   assert.equal(await copyNote('Text', { clipboard: { writeText: async () => { throw new Error('Denied'); } } }), 'manual');
+});
+
+test('import preserves local edits and deletions, ignores expired items and is repeatable', () => {
+  const now = Date.parse('2026-12-21T01:00Z');
+  const removed = { ...first, deletedAt: new Date(now - DAY_MS).toISOString() };
+  const expired = { ...removed, id: 'expired', deletedAt: new Date(now - RETENTION_MS).toISOString() };
+  const incoming = decodeNotes(encodeNotes([first, second, expired]));
+  const result = mergeNotebook([removed], incoming, now);
+  assert.deepEqual(result, [removed, second]);
+  assert.deepEqual(mergeNotebook(result, incoming, now), result);
+  assert.deepEqual(mergeNotebook([{ ...first, content: 'محلي' }], [first], now)[0].content, 'محلي');
 });

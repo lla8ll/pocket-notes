@@ -13,7 +13,7 @@ import { shareNote } from './utils/sharing';
 type ListScreen = 'list' | 'deleted';
 
 export default function App() {
-  const { notes, active, deleted, now, createNote, updateNote, deleteNote, recoverNote,
+  const { notes, active, deleted, now, importNotes, createNote, updateNote, deleteNote, recoverNote,
     permanentlyDeleteNote, togglePin, storageError, storageBlocked, retrySave } = useNotes();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [screen, setScreen] = useState<ListScreen | 'editor'>('list');
@@ -164,7 +164,7 @@ export default function App() {
       </div>}
       <div className={'screen-stack screen-stack--' + screen + ' editor-source--' + editorSource}>
         <section className="screen screen--list" aria-label="Notes list" aria-hidden={screen !== 'list'} inert={screen !== 'list'}>
-          <NotesList notes={results} total={active.length} deletedCount={deleted.length} query={query} onQueryChange={setQuery}
+          <NotesList notebook={notes} onImport={importNotes} notes={results} total={active.length} deletedCount={deleted.length} query={query} onQueryChange={setQuery}
             onCreate={newNote} onOpen={openNote} onDeleted={() => showList('deleted')} blocked={storageBlocked} headingRef={listHeading} />
         </section>
         <section className="screen screen--deleted" aria-label="Recently Deleted" aria-hidden={screen !== 'deleted'} inert={screen !== 'deleted'}>
