@@ -83,6 +83,10 @@ for (const base of ['https://example.test/', 'https://example.test/pocket-notes/
     assert.ok(references.some((url) => url.endsWith('.js')));
     assert.ok(references.some((url) => url.endsWith('.css')));
     for (const reference of references) {
+      if (reference === 'https://pkt-notes.vercel.app/') {
+        assert.ok(html.includes('<link rel="canonical" href="' + reference + '"'));
+        continue;
+      }
       assert.ok(reference.startsWith('./'), `Expected a portable URL: ${reference}`);
       const url = new URL(reference, scope);
       const file = await localFile(url, scope);
@@ -184,4 +188,14 @@ test('missing offline cache returns an explicit response rather than an invalid 
   const response = await harness.request('https://example.test/classic-pocket-notes/', { mode: 'navigate' });
   assert.equal(response.status, 503);
   assert.match(await response.text(), /online once/);
+});
+
+test('production identity and response headers protect the local notebook', async () => {
+  const config = JSON.parse(await readFile('vercel.json', 'utf8'));
+  const headers = config.headers.find((rule) => rule.source === '/(.*)').headers;
+  const csp = headers.find((item) => item.key === 'Content-Security-Policy').value;
+  assert.match(csp, /script-src 'self';/);
+  assert.match(csp, /frame-ancestors 'none'/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/pkt-notes\.vercel\.app\/" \/>/);
+  assert.ok(!html.includes('netlify.app'));
 });

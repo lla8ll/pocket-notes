@@ -21,3 +21,9 @@ export function writeNotebook(storage: NoteStorage, notes: Note[], expectedRaw: 
   storage.setItem(STORAGE_KEY, raw); // One atomic replacement; no clearing or duplicate backup notes.
   return raw;
 }
+
+// The device wins every ID conflict, including a local deletion.
+export function mergeNotebook(current: Note[], incoming: Note[], now = Date.now()): Note[] {
+  const ids = new Set(current.map((note) => note.id));
+  return [...current, ...purgeExpired(incoming, now).filter((note) => !ids.has(note.id))];
+}

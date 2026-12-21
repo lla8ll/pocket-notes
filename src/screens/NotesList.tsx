@@ -1,10 +1,12 @@
+import { Transfer } from '../components/Transfer';
 import { useRef } from 'react';
 import type { Ref } from 'react';
 import { ClassicButton, ClassicNavigationBar, Icon } from '../components/ClassicControls';
 import { NoteListItem } from '../components/NoteListItem';
 import type { Note } from '../utils/notes';
 
-export function NotesList({ notes, total, deletedCount, query, onQueryChange, onCreate, onOpen, onDeleted, blocked, headingRef }: {
+export function NotesList({ notebook, onImport, notes, total, deletedCount, query, onQueryChange, onCreate, onOpen, onDeleted, blocked, headingRef }: {
+  notebook: Note[]; onImport: (incoming: Note[]) => boolean;
   notes: Note[]; total: number; deletedCount: number; query: string; onQueryChange: (query: string) => void;
   onCreate: () => void; onOpen: (note: Note) => void; onDeleted: () => void; blocked: boolean;
   headingRef: Ref<HTMLHeadingElement>;
@@ -13,7 +15,7 @@ export function NotesList({ notes, total, deletedCount, query, onQueryChange, on
   const searching = query.trim().length > 0;
   return <>
     <ClassicNavigationBar title="Pocket Notes" headingRef={headingRef} left={
-      <img className="app-brand-icon" src={import.meta.env.BASE_URL + 'icons/v2/icon-192.png'} alt="" width="40" height="40" />
+      <Transfer notes={notebook} onImport={onImport} blocked={blocked} />
     } right={
       <ClassicButton aria-label="New note" title="New note" onClick={onCreate} disabled={blocked}>
         <Icon name="plus" />

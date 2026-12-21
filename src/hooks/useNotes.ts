@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { activeNotes, applyNoteAction, deletedNotes, purgeExpired, STORAGE_KEY } from '../utils/notes';
 import type { Note, NoteAction } from '../utils/notes';
-import { readNotebook, writeNotebook } from '../utils/storage';
+import { mergeNotebook, readNotebook, writeNotebook } from '../utils/storage';
 import type { NotebookSnapshot } from '../utils/storage';
 
 function loadNotes(): NotebookSnapshot & { blocked: boolean; error: string } {
@@ -128,6 +128,20 @@ export function useNotes() {
   const active = useMemo(() => activeNotes(notes), [notes]);
   const deleted = useMemo(() => deletedNotes(notes, now), [notes, now]);
 
-  return { notes, active, deleted, now, createNote, updateNote, deleteNote, recoverNote,
+  const importNotes = useCallback((incoming: Note[]) => {
+    if (blocked.current || dirty.current) return false;
+    const merged = mergeNotebook(current.current, incoming);
+    if (merged.length === current.current.length) return true;
+    try {
+      lastRaw.current = writeNotebook(localStorage, merged, lastRaw.current);
+      current.current = merged;
+      setNotes(merged);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  return { notes, active, deleted, now, importNotes, createNote, updateNote, deleteNote, recoverNote,
     permanentlyDeleteNote, togglePin, storageError, retrySave, storageBlocked };
 }
