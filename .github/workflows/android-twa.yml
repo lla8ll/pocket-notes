@@ -9,7 +9,7 @@ on:
       - .github/workflows/android-twa.yml
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -78,3 +78,11 @@ jobs:
             app-release-bundle.aab
             app-release-signed.apk
           if-no-files-found: error
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          files: |
+            app-release-signed.apk
+            app-release-bundle.aab
