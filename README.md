@@ -4,6 +4,8 @@
 
 الإصدار الحالي وفق `package.json`: **1.0.0**.
 
+الموقع الرسمي: https://pkt-notes.vercel.app
+
 ## الميزات
 
 - إنشاء الملاحظات وتحريرها، مع حفظ كل تعديل تلقائيًا في المتصفح.
@@ -102,7 +104,7 @@ python3 -m venv .venv
 
 ## تطبيق أندرويد (APK)
 
-الموقع منشور على Vercel: https://pocket-notes-3bot-ai.vercel.app
+الموقع منشور على Vercel: https://pkt-notes.vercel.app
 
 يُبنى ملف APK عبر Trusted Web Activity (Bubblewrap) مثل تطبيق رفيقي: ملف `twa-manifest.json` يعرّف التطبيق (`com.threebot.pocketnotes`)، وworkflow ‏`.github/workflows/android-twa.yml` يبنيه في GitHub Actions عند التشغيل اليدوي أو عند تغيير ملفات الأندرويد على `main`. الناتج artifact باسم `pocket-notes-android-debug` يحتوي `app-release-signed.apk` للتثبيت المباشر و`app-release-bundle.aab` لمتجر Google Play مستقبلًا.
 
