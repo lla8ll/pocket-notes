@@ -1,1 +1,1 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.threebot.pocketnotes","sha256_cert_fingerprints":["REPLACE_WITH_SHA256_FINGERPRINT_FROM_PLAY_CONSOLE_OR_SIGNING_KEY"]}}]
+[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.threebot.pocketnotes", "sha256_cert_fingerprints": ["4E:F2:16:CB:7E:E9:3F:33:BF:2F:C6:19:6C:C9:89:E1:72:02:F5:49:C3:E9:5A:DE:92:2D:E3:90:87:62:11:A8"]}}]
