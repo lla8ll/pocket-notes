@@ -6,7 +6,7 @@ import { useNotes } from './hooks/useNotes';
 import { NoteEditor } from './screens/NoteEditor';
 import { NotesList } from './screens/NotesList';
 import { RecentlyDeleted } from './screens/RecentlyDeleted';
-import { activeNotes } from './utils/notes';
+import { activeNotes, STORAGE_KEY } from './utils/notes';
 import type { Note } from './utils/notes';
 import { shareNote } from './utils/sharing';
 
@@ -14,7 +14,7 @@ type ListScreen = 'list' | 'deleted';
 
 export default function App() {
   const { notes, active, deleted, now, importNotes, createNote, updateNote, deleteNote, recoverNote,
-    permanentlyDeleteNote, togglePin, storageError, storageBlocked, retrySave } = useNotes();
+    permanentlyDeleteNote, togglePin, storageError, storageBlocked, storageConflict, retrySave } = useNotes();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [screen, setScreen] = useState<ListScreen | 'editor'>('list');
   const [editorSource, setEditorSource] = useState<ListScreen>('list');
@@ -77,7 +77,24 @@ export default function App() {
     setFeedback('');
   }
 
+  function discardEmpty() {
+    if (activeNote && activeNote.deletedAt === null && !activeNote.content.trim()) {
+      permanentlyDeleteNote(activeNote.id);
+    }
+  }
+
+  function downloadRawData() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return;
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
+    link.download = 'pocket-notes-rescue.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
+
   function newNote() {
+    discardEmpty();
     let created: Note | null = null;
     // Keep focus inside the initiating tap so mobile keyboards can open.
     flushSync(() => {
@@ -111,6 +128,7 @@ export default function App() {
   }
 
   function showList(target: ListScreen = 'list') {
+    discardEmpty();
     editor.current?.blur();
     flushSync(() => { resetSharing(); setScreen(target); setEditing(false); });
     (target === 'deleted' ? deletedHeading : listHeading).current?.focus({ preventScroll: true });
@@ -160,7 +178,8 @@ export default function App() {
       }}>
       {storageError && <div className="storage-warning" role="alert">
         <span>{storageError}</span>
-        <button type="button" onClick={retrySave}>Retry</button>
+        {storageBlocked && <button type="button" onClick={downloadRawData}>Download raw data</button>}
+        <button type="button" onClick={retrySave}>{storageConflict ? 'Merge' : 'Retry'}</button>
       </div>}
       <div className={'screen-stack screen-stack--' + screen + ' editor-source--' + editorSource}>
         <section className="screen screen--list" aria-label="Notes list" aria-hidden={screen !== 'list'} inert={screen !== 'list'}>

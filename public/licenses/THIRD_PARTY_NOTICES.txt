@@ -1,7 +1,7 @@
 Third-party notices for libraries bundled into the production application.
 
 
-react 19.1.1
+react 19.3.1
 ============================================================
 MIT License
 
@@ -26,7 +26,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-react-dom 19.1.1
+react-dom 19.3.1
 ============================================================
 MIT License
 
@@ -51,7 +51,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-scheduler 0.26.0
+scheduler 0.28.0
 ============================================================
 MIT License
 

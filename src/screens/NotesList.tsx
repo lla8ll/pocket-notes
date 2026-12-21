@@ -46,6 +46,7 @@ export function NotesList({ notebook, onImport, notes, total, deletedCount, quer
         <Icon name="trash" /><span>Recently Deleted{deletedCount > 0 ? ' (' + deletedCount + ')' : ''}</span>
       </button>
       <span role="status">{searching ? notes.length + ' found' : total + (total === 1 ? ' Note' : ' Notes')}</span>
+      <a className="toolbar-link" href={import.meta.env.BASE_URL + 'privacy.html'}>Privacy</a>
     </footer>
   </>;
 }

@@ -53,6 +53,7 @@ function workerHarness(scopeHref) {
     self: {
       registration: { scope: scope.href },
       clients: { async claim() { claimed = true; } },
+      async skipWaiting() {},
       addEventListener(name, listener) { listeners.set(name, listener); },
     },
   });
@@ -205,4 +206,13 @@ test('privacy page uses the portable local icon', async () => {
   const icon = privacy.match(/<link rel="icon" href="([^"]+)"/)?.[1];
   assert.equal(icon, './icons/v2/favicon.ico');
   await localFile(new URL(icon, 'https://example.test/pocket-notes/privacy.html'), new URL('https://example.test/pocket-notes/'));
+});
+
+test('offline navigation serves privacy and a branded 404 instead of the app shell', async () => {
+  assert.match(worker, /privacy\.html/);
+  assert.match(worker, /404\.html/);
+  assert.match(worker, /skipWaiting/);
+  const notFound = await readFile(path.join(dist, '404.html'), 'utf8');
+  assert.match(notFound, /Pocket Notes/);
+  assert.match(notFound, /href="\.\/"/);
 });

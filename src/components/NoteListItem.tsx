@@ -9,7 +9,7 @@ export function NoteListItem({ note, onOpen, now }: { note: Note; onOpen: (note:
   const subtitle = removed ? remainingLabel(note, now) : getPreview(note.content);
   return <li>
     <button type="button" className="note-row" onClick={() => onOpen(note)}
-      aria-label={`${pinned ? 'Pinned note' : 'Open note'}: ${title}`}>
+      aria-label={`${pinned ? 'Pinned note' : 'Open note'}: ${title}${subtitle ? '. ' + subtitle : ''}${removed ? '' : '. ' + formatListDate(note.updatedAt)}`}>
       <span className="note-row__copy">
         <span className="note-row__heading">
           {pinned && <span className="pin-indicator" title="Pinned"><Icon name="pin" /></span>}
