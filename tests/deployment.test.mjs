@@ -199,3 +199,10 @@ test('production identity and response headers protect the local notebook', asyn
   assert.match(html, /<link rel="canonical" href="https:\/\/pkt-notes\.vercel\.app\/" \/>/);
   assert.ok(!html.includes('netlify.app'));
 });
+
+test('privacy page uses the portable local icon', async () => {
+  const privacy = await readFile(path.join(dist, 'privacy.html'), 'utf8');
+  const icon = privacy.match(/<link rel="icon" href="([^"]+)"/)?.[1];
+  assert.equal(icon, './icons/v2/favicon.ico');
+  await localFile(new URL(icon, 'https://example.test/pocket-notes/privacy.html'), new URL('https://example.test/pocket-notes/'));
+});
