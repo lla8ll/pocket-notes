@@ -68,7 +68,7 @@ export function applyNoteAction(notes: Note[], action: NoteAction, now = Date.no
   const note = current.find((item) => item.id === action.id);
   if (!note) return current;
   if (action.type === 'destroy') {
-    return note.deletedAt !== null ? current.filter((item) => item.id !== note.id) : current;
+    return note.deletedAt !== null || !note.content.trim() ? current.filter((item) => item.id !== note.id) : current;
   }
   let updated: Note;
   if (action.type === 'recover') {

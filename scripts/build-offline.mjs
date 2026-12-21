@@ -19,7 +19,7 @@ const CACHE = PREFIX + '${version}';
 const ASSETS = ${JSON.stringify(files)}.map((file) => new URL(file, SCOPE).href);
 const INDEX = new URL('index.html', SCOPE).href;
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys().then((keys) => Promise.all(
@@ -33,7 +33,11 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).catch(async () => {
-      const cached = await (await caches.open(CACHE)).match(INDEX);
+      const cache = await caches.open(CACHE);
+      const relative = url.pathname.slice(SCOPE.pathname.length);
+      const page = relative === '' || relative === 'index.html' ? INDEX
+        : new URL(relative === 'privacy.html' ? 'privacy.html' : '404.html', SCOPE).href;
+      const cached = await cache.match(page) || await cache.match(INDEX);
       return cached || new Response('Open Pocket Notes online once to enable offline access.', { status: 503 });
     }));
   } else {

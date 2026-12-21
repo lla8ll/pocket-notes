@@ -114,7 +114,7 @@ button, h1, .toolbar, .note-date { -webkit-user-select: none; user-select: none;
 }
 .navigation-bar__left, .navigation-bar__right { display: flex; align-items: center; }
 .navigation-bar__right { justify-content: flex-end; }
-.screen--list .navigation-bar { grid-template-columns: 48px minmax(0, 1fr) 48px; }
+.screen--list .navigation-bar { grid-template-columns: 76px minmax(0, 1fr) 48px; }
 .app-brand-icon { display: block; object-fit: contain; margin-left: 3px; }
 
 .classic-button {
@@ -396,4 +396,6 @@ button, h1, .toolbar, .note-date { -webkit-user-select: none; user-select: none;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
-.transfer-button { padding: 2px 1px; background: none; border: 0; cursor: pointer; }
+.transfer-button { display: flex; align-items: center; gap: 2px; min-height: 44px; padding: 2px 1px; background: none; border: 0; cursor: pointer; color: #fff4dc; font: inherit; font-size: .8125rem; font-weight: 700; text-shadow: 0 1px #0008; }
+.classic-alert { overflow-y: auto; }
+a.toolbar-link { text-decoration: none; }

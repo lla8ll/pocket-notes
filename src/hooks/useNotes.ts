@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { activeNotes, applyNoteAction, deletedNotes, purgeExpired, STORAGE_KEY } from '../utils/notes';
 import type { Note, NoteAction } from '../utils/notes';
-import { mergeNotebook, readNotebook, writeNotebook } from '../utils/storage';
+import { mergeNotebook, readNotebook, resolveConflict, writeNotebook } from '../utils/storage';
 import type { NotebookSnapshot } from '../utils/storage';
 
 function loadNotes(): NotebookSnapshot & { blocked: boolean; error: string } {
@@ -19,6 +19,7 @@ export function useNotes() {
   const [now, setNow] = useState(Date.now);
   const [storageError, setStorageError] = useState(initial.error);
   const [storageBlocked, setStorageBlocked] = useState(initial.blocked);
+  const [storageConflict, setStorageConflict] = useState(false);
   const current = useRef(notes);
   const lastRaw = useRef(initial.raw);
   const dirty = useRef(initial.needsWrite);
@@ -34,10 +35,13 @@ export function useNotes() {
     try {
       lastRaw.current = writeNotebook(localStorage, cleaned, lastRaw.current);
       dirty.current = false;
+      setStorageConflict(false);
       setStorageError('');
     } catch (error) {
-      setStorageError(error instanceof Error && error.message === 'storage-conflict'
-        ? 'Notes changed in another tab. Copy any unsaved text here before reloading; your saved notes are safe.'
+      const conflict = error instanceof Error && error.message === 'storage-conflict';
+      setStorageConflict(conflict);
+      setStorageError(conflict
+        ? 'Notes changed in another tab. Merge to keep both versions; differing edits are kept as copies.'
         : 'Could not save on this device. Keep this page open and free some browser storage, then retry.');
     }
   }, []);
@@ -122,9 +126,21 @@ export function useNotes() {
   const permanentlyDeleteNote = useCallback((id: string) => act({ type: 'destroy', id }), [act]);
   const togglePin = useCallback((id: string) => act({ type: 'pin', id }), [act]);
   const retrySave = useCallback(() => {
-    if (blocked.current) refresh();
-    else commit(current.current);
-  }, [commit, refresh]);
+    if (blocked.current) { refresh(); return; }
+    if (!storageConflict) { commit(current.current); return; }
+    try {
+      const loaded = readNotebook(localStorage);
+      const merged = purgeExpired(resolveConflict(current.current, loaded.notes));
+      lastRaw.current = writeNotebook(localStorage, merged, loaded.raw);
+      current.current = merged;
+      setNotes(merged);
+      dirty.current = false;
+      setStorageConflict(false);
+      setStorageError('');
+    } catch {
+      setStorageError('Could not merge with the other tab. Copy any unsaved text here before reloading; your saved notes are safe.');
+    }
+  }, [commit, refresh, storageConflict]);
   const active = useMemo(() => activeNotes(notes), [notes]);
   const deleted = useMemo(() => deletedNotes(notes, now), [notes, now]);
 
@@ -143,5 +159,5 @@ export function useNotes() {
   }, []);
 
   return { notes, active, deleted, now, importNotes, createNote, updateNote, deleteNote, recoverNote,
-    permanentlyDeleteNote, togglePin, storageError, retrySave, storageBlocked };
+    permanentlyDeleteNote, togglePin, storageError, retrySave, storageBlocked, storageConflict };
 }

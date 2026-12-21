@@ -10,7 +10,10 @@ export function Transfer({ notes, onImport, blocked }: {
   const input = useRef<HTMLInputElement>(null);
   const [incoming, setIncoming] = useState<Note[] | null>(null);
   const [message, setMessage] = useState('');
-  const added = incoming ? mergeNotebook(notes, incoming).length - notes.length : 0;
+  const merged = incoming ? mergeNotebook(notes, incoming) : notes;
+  const addedNotes = merged.slice(notes.length);
+  const added = addedNotes.length;
+  const addedDeleted = addedNotes.filter((note) => note.deletedAt !== null).length;
 
   function download() {
     const file = new Blob([encodeNotes(purgeExpired(notes))], { type: 'application/json' });
@@ -23,20 +26,25 @@ export function Transfer({ notes, onImport, blocked }: {
 
   async function read(file: File) {
     try {
-      if (file.size > 16 * 1024 * 1024) throw new Error();
+      if (file.size > 4 * 1024 * 1024) throw new Error();
       const decoded = decodeNotes(await file.text());
+      if (encodeNotes(mergeNotebook(notes, decoded)).length > 4_500_000) {
+        if (dialog.current?.open) setMessage('That notebook is too large for this browser storage. Nothing was imported.');
+        return;
+      }
       if (!dialog.current?.open || input.current?.files?.[0] !== file) return;
       setIncoming(decoded);
       setMessage('');
     } catch {
-      setMessage('Choose a valid Pocket Notes JSON file up to 16 MB.');
+      setMessage('Choose a valid Pocket Notes JSON file up to 4 MB.');
     }
   }
 
   return <>
     <button className="transfer-button" aria-label="Export or import notes" title="Export or import notes" disabled={blocked}
       onClick={() => { setIncoming(null); setMessage(''); dialog.current?.showModal(); }}>
-      <img className="app-brand-icon" src={import.meta.env.BASE_URL + 'icons/v2/icon-192.png'} alt="" width="40" height="40" />
+      <img className="app-brand-icon" src={import.meta.env.BASE_URL + 'icons/v2/icon-192.png'} alt="" width="32" height="32" />
+      <span>Move</span>
     </button>
     <dialog ref={dialog} className="classic-alert" aria-labelledby="transfer-title" onKeyDown={(event) => event.stopPropagation()}
       onClose={() => { if (input.current) input.current.value = ''; setIncoming(null); }}>
@@ -46,8 +54,9 @@ export function Transfer({ notes, onImport, blocked }: {
         const file = event.target.files?.[0];
         if (file) void read(file);
       }} />
-      <p role="status">{incoming ? 'Add ' + added + ' notes. Skip ' + (incoming.length - added) +
-        ' expired or matching IDs. Existing notes stay unchanged.' : message}</p>
+      <p role="status">{incoming ? 'Add ' + added + (added === 1 ? ' note' : ' notes') +
+        (addedDeleted ? ' (' + addedDeleted + ' into Recently Deleted)' : '') + '. Skip ' +
+        (incoming.length - added) + ' expired or matching IDs. Existing notes stay unchanged.' : message}</p>
       <div className="classic-alert__actions">
         {incoming ? <button disabled={!added || blocked} onClick={() => {
           setMessage(onImport(incoming) ? 'Import complete.' : 'Import failed. Check storage and other tabs. No notes replaced.');

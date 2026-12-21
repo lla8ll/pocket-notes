@@ -1,5 +1,7 @@
 # تسليم Pocket Notes
 
+> ملحوظة: سجل تاريخي من سبتمبر 2026. النشر الحالي على Vercel: https://pkt-notes.vercel.app — راجع README للحالة الحالية.
+
 تاريخ التسليم: 10 سبتمبر 2026.
 
 - **المستودع الفعلي:** https://github.com/lla8ll/pocket-notes — مستودع خاص.

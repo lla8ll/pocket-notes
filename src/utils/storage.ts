@@ -22,6 +22,25 @@ export function writeNotebook(storage: NoteStorage, notes: Note[], expectedRaw: 
   return raw;
 }
 
+// Resolve a cross-tab conflict without losing text: the stored notebook wins,
+// notes only present here are kept, and a differing unsaved edit is preserved
+// as a separate copy instead of overwriting the other tab's version.
+export function resolveConflict(current: Note[], stored: Note[], now = Date.now()): Note[] {
+  const storedById = new Map(stored.map((note) => [note.id, note]));
+  const result = [...stored];
+  let copies = 0;
+  for (const note of purgeExpired(current, now)) {
+    const other = storedById.get(note.id);
+    if (!other) { result.push(note); continue; }
+    if (note.deletedAt === null && note.content.trim() && note.content !== other.content) {
+      copies += 1;
+      result.push({ ...note, id: note.id + '-copy-' + now.toString(36) + '-' + copies,
+        deletedAt: null, isPinned: false, updatedAt: new Date(now).toISOString() });
+    }
+  }
+  return result;
+}
+
 // The device wins every ID conflict, including a local deletion.
 export function mergeNotebook(current: Note[], incoming: Note[], now = Date.now()): Note[] {
   const ids = new Set(current.map((note) => note.id));
