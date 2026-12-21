@@ -40,12 +40,21 @@ jobs:
           ls /usr/local/lib/android/sdk/tools/bin
       - name: Prepare signing key
         env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_B64_1: ${{ secrets.KEYSTORE_B64_1 }}
+          KEYSTORE_B64_2: ${{ secrets.KEYSTORE_B64_2 }}
+          KEYSTORE_B64_3: ${{ secrets.KEYSTORE_B64_3 }}
+          KEYSTORE_B64_4: ${{ secrets.KEYSTORE_B64_4 }}
+          KEYSTORE_B64_5: ${{ secrets.KEYSTORE_B64_5 }}
+          KEYSTORE_B64_6: ${{ secrets.KEYSTORE_B64_6 }}
+          KEYSTORE_B64_7: ${{ secrets.KEYSTORE_B64_7 }}
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > android.keystore
+          if [ -n "$KEYSTORE_B64_1" ]; then
+            for part in "$KEYSTORE_B64_1" "$KEYSTORE_B64_2" "$KEYSTORE_B64_3" "$KEYSTORE_B64_4" "$KEYSTORE_B64_5" "$KEYSTORE_B64_6" "$KEYSTORE_B64_7"; do
+              printf '%s' "$part" | sha256sum | cut -c1-16
+            done
+            printf '%s' "$KEYSTORE_B64_1$KEYSTORE_B64_2$KEYSTORE_B64_3$KEYSTORE_B64_4$KEYSTORE_B64_5$KEYSTORE_B64_6$KEYSTORE_B64_7" | base64 -d > android.keystore
             echo "SIGNING=release" >> "$GITHUB_ENV"
             echo "KEYSTORE_PASSWORD=$RELEASE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=$RELEASE_KEY_PASSWORD" >> "$GITHUB_ENV"
