@@ -20,7 +20,7 @@ async function localFile(url, scope) {
   return file;
 }
 
-function workerHarness(scopeHref) {
+function workerHarness(scopeHref, { missing = [] } = {}) {
   const listeners = new Map();
   const stores = new Map();
   const added = [];
@@ -40,6 +40,7 @@ function workerHarness(scopeHref) {
       return {
         async addAll(urls) {
           for (const href of urls) {
+            if (missing.includes(new URL(href).pathname)) throw new TypeError("404 unavailable: " + href);
             const file = await localFile(new URL(href), scope);
             entries.set(href, new Response(await readFile(file)));
             added.push(href);
@@ -134,12 +135,15 @@ test('deployed metadata and icon formats identify Pocket Notes', async () => {
   assert.deepEqual([0, 1, 2].map((index) => favicon[6 + index * 16]), [16, 32, 48]);
 });
 
-test('offline installation caches every deployed file under the repository path', async () => {
-  const harness = workerHarness('https://example.test/pocket-notes/');
+test('offline installation caches all shell assets even when the alternate host omits assetlinks', async () => {
+  const harness = workerHarness('https://example.test/pocket-notes/', { missing: ['/pocket-notes/.well-known/assetlinks.json'] });
   await harness.lifecycle('install');
   const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
-    .filter((entry) => entry.isFile() && entry.name !== 'sw.js');
+    .filter((entry) => entry.isFile() && entry.name !== 'sw.js' && entry.name !== 'assetlinks.json');
   assert.equal(harness.added.length, files.length);
+  assert.ok(!harness.added.some(url => url.endsWith('/.well-known/assetlinks.json')));
+  assert.equal(harness.request('https://example.test/pocket-notes/.well-known/assetlinks.json'), undefined);
+  assert.deepEqual(await readFile(path.join(dist, '.well-known/assetlinks.json')), await readFile('public/.well-known/assetlinks.json'));
   assert.ok(harness.added.every((url) => url.startsWith('https://example.test/pocket-notes/')));
 });
 
@@ -268,4 +272,23 @@ test('approved brand original is exact and icon identity is consistent across we
   assert.equal(createHash('sha256').update(await readFile('scripts/gen-signing-keystore.py')).digest('hex'),
     'cebf82cc1c149b5978263796ba37b308d67ef9887084aabcb68a65d93145f787');
 
+});
+
+test('production HTML includes early meta CSP and no-referrer for static and offline hosts', async () => {
+  const config = JSON.parse(await readFile('vercel.json', 'utf8'));
+  const headers = config.headers.find(rule => rule.source === '/(.*)').headers;
+  const policy = headers.find(header => header.key === 'Content-Security-Policy').value
+    .split(';').map(x => x.trim()).filter(x => !x.startsWith('frame-ancestors ')).join('; ');
+  for (const page of ['index.html', 'privacy.html', '404.html']) {
+    const markup = await readFile(path.join(dist, page), 'utf8');
+    assert.equal(markup.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1], policy);
+    assert.ok(!policy.includes('frame-ancestors'), 'frame-ancestors is not supported in meta');
+    assert.ok(markup.indexOf('http-equiv="Content-Security-Policy"') < markup.indexOf('<link'));
+    assert.match(markup, /<meta name="referrer" content="no-referrer"/);
+  }
+  assert.equal(headers.find(header => header.key === 'X-Frame-Options').value, 'DENY');
+  assert.match(headers.find(header => header.key === 'Content-Security-Policy').value, /frame-ancestors 'none'/);
+  assert.equal(headers.find(header => header.key === 'Cross-Origin-Opener-Policy')?.value, 'same-origin');
+  const development = await readFile('index.html', 'utf8');
+  assert.ok(!development.includes('http-equiv="Content-Security-Policy"'), 'production-only meta must not restrict Vite HMR');
 });
