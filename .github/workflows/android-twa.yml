@@ -2,18 +2,31 @@ name: android-twa
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish a NEW Android release (existing tags are immutable)
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
       - twa-manifest.json
-      - .github/workflows/android-twa.yml
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: android-twa-release
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.identity.outputs.release_tag }}
+      fingerprint: ${{ steps.identity.outputs.fingerprint }}
+      apk_sha256: ${{ steps.identity.outputs.apk_sha256 }}
+      aab_sha256: ${{ steps.identity.outputs.aab_sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -42,14 +55,24 @@ jobs:
         env:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          PUBLISH_RELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_release }}
         run: |
-          if [ -n "$RELEASE_KEYSTORE_PASSWORD" ]; then
+          set -eu
+          if [ "$PUBLISH_RELEASE" = true ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "Publishing is only allowed from main." >&2
+            exit 1
+          fi
+          if [ -n "$RELEASE_KEYSTORE_PASSWORD" ] && [ -n "$RELEASE_KEY_PASSWORD" ]; then
             pip install -q cryptography
             python3 scripts/gen-signing-keystore.py
             echo "SIGNING=release" >> "$GITHUB_ENV"
             echo "KEYSTORE_PASSWORD=$RELEASE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=$RELEASE_KEY_PASSWORD" >> "$GITHUB_ENV"
           else
+            if [ "$PUBLISH_RELEASE" = true ]; then
+              echo "Release signing credentials are incomplete; refusing to publish." >&2
+              exit 1
+            fi
             keytool -genkeypair -v -keystore android.keystore -alias pocketnotes \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass android -keypass android \
@@ -67,9 +90,20 @@ jobs:
         run: |
           export BUBBLEWRAP_KEYSTORE_PASSWORD="${BUBBLEWRAP_KEYSTORE_PASSWORD:-android}"
           export BUBBLEWRAP_KEY_PASSWORD="${BUBBLEWRAP_KEY_PASSWORD:-android}"
+          node scripts/verify-android-release.mjs --prepare-build-manifest
           bubblewrap update --skipVersionUpgrade
           bubblewrap doctor
           bubblewrap build --skipPwaValidation
+      - name: Verify signed release identity against assetlinks
+        id: identity
+        if: env.SIGNING == 'release'
+        run: |
+          set -euo pipefail
+          export ANDROID_BUILD_TOOLS="$(find /usr/local/lib/android/sdk/build-tools -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          export BUNDLETOOL_JAR="$RUNNER_TEMP/bundletool-all-1.18.3.jar"
+          curl --fail --location --retry 2 --silent --show-error https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar -o "$BUNDLETOOL_JAR"
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $BUNDLETOOL_JAR" | sha256sum -c -
+          node scripts/verify-android-release.mjs
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -78,11 +112,36 @@ jobs:
             app-release-bundle.aab
             app-release-signed.apk
           if-no-files-found: error
-
-      - name: Publish GitHub release
-        uses: softprops/action-gh-release@v2
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release && github.ref == 'refs/heads/main' && needs.build.outputs.release_tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          tag_name: v1.0.0
-          files: |
-            app-release-signed.apk
-            app-release-bundle.aab
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pocket-notes-android-release
+      - name: Publish a new GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
+          VERIFIED_FINGERPRINT: ${{ needs.build.outputs.fingerprint }}
+          APK_SHA256: ${{ needs.build.outputs.apk_sha256 }}
+          AAB_SHA256: ${{ needs.build.outputs.aab_sha256 }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$APK_SHA256" app-release-signed.apk "$AAB_SHA256" app-release-bundle.aab | sha256sum -c -
+          tag="$(node scripts/verify-android-release.mjs --check-new-tag)"
+          # Create a new ref atomically: an existing tag is never updated even
+          # if someone creates it after the preflight check.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" --silent
+          gh release create "$tag" app-release-signed.apk app-release-bundle.aab \
+            --verify-tag --title "Pocket Notes — الإصدار ${tag#v}" \
+            --notes "تطبيق أندرويد TWA موقّع؛ تم التحقق من هوية APK وAAB وبصمة assetlinks قبل النشر. الموقع: https://pkt-notes.vercel.app"
