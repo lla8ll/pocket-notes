@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/icons/v2/icon-192.png" width="112" height="112" alt="أيقونة Pocket Notes" />
+<img src="public/icons/v2/icon-192.png" width="112" height="112" alt="أيقونة Pocket Notes الرسمية من عائلة 3bot" />
 
 # Pocket Notes
 
@@ -27,12 +27,25 @@ Pocket Notes تطبيق ملاحظات ويب (PWA) يستعيد روح تطبي
 - **يعمل دون اتصال:** بعد أول تحميل متصل، يعمل التطبيق كاملًا بلا شبكة ويمكن تثبيته على الشاشة الرئيسية.
 - **عربي وإنجليزي:** دعم كامل لاتجاه الكتابة التلقائي (RTL/LTR) داخل الملاحظات والعناوين.
 
-| القائمة — داكن | القائمة — فاتح |
-| --- | --- |
-| ![قائمة الملاحظات بالوضع الداكن](docs/screenshots/brand-mobile-list-dark.webp) | ![قائمة الملاحظات بالوضع الفاتح](docs/screenshots/brand-mobile-list-light.webp) |
-| ![محرر الورق الأصفر — داكن](docs/screenshots/brand-mobile-editor-dark.webp) | ![محرر الورق الأصفر — فاتح](docs/screenshots/brand-mobile-editor-light.webp) |
+## لقطات من الموقع الحي
 
-[معاينة سطح المكتب](docs/screenshots/brand-desktop-editor-dark.webp) · [دليل الهوية والأصول والاختبارات](docs/BRAND-2026.md)
+تعرض هذه اللقطات الهوية الجديدة المنشورة على [الموقع الرسمي](https://pkt-notes.vercel.app)، والتُقطت في 24 ديسمبر 2026 باستخدام ملاحظات تجريبية فقط. يظهر الورق الأصفر المسطّر في الوضعين، فيما تتغيّر ألوان الغلاف والأدوات.
+
+### الجوال — واجهة بعرض 375 بكسل
+
+| الوضع الداكن | الوضع الفاتح |
+| --- | --- |
+| <img src="docs/screenshots/brand-mobile-list-dark.webp" width="300" alt="قائمة الملاحظات على الجوال بالوضع الداكن"> | <img src="docs/screenshots/brand-mobile-list-light.webp" width="300" alt="قائمة الملاحظات على الجوال بالوضع الفاتح"> |
+| <img src="docs/screenshots/brand-mobile-editor-dark.webp" width="300" alt="محرر الورق الأصفر على الجوال بالوضع الداكن"> | <img src="docs/screenshots/brand-mobile-editor-light.webp" width="300" alt="محرر الورق الأصفر على الجوال بالوضع الفاتح"> |
+
+### سطح المكتب — واجهة بعرض 1280 بكسل
+
+| الوضع الداكن | الوضع الفاتح |
+| --- | --- |
+| [![قائمة الملاحظات على سطح المكتب بالوضع الداكن](docs/screenshots/brand-desktop-list-dark.webp)](docs/screenshots/brand-desktop-list-dark.webp) | [![قائمة الملاحظات على سطح المكتب بالوضع الفاتح](docs/screenshots/brand-desktop-list-light.webp)](docs/screenshots/brand-desktop-list-light.webp) |
+| [![محرر الورق الأصفر على سطح المكتب بالوضع الداكن](docs/screenshots/brand-desktop-editor-dark.webp)](docs/screenshots/brand-desktop-editor-dark.webp) | [![محرر الورق الأصفر على سطح المكتب بالوضع الفاتح](docs/screenshots/brand-desktop-editor-light.webp)](docs/screenshots/brand-desktop-editor-light.webp) |
+
+[الأيقونة الأصلية المعتمدة](assets/branding/pocket-notes-original.png) · [دليل الهوية والأصول والاختبارات](docs/BRAND-2026.md)
 
 ## الميزات
 
