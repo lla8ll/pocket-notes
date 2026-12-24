@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { CopyNoteSheet } from './components/CopyNoteSheet';
 import { DeleteConfirmation } from './components/DeleteConfirmation';
 import { useNotes } from './hooks/useNotes';
+import { useTheme } from './hooks/useTheme';
 import { NoteEditor } from './screens/NoteEditor';
 import { NotesList } from './screens/NotesList';
 import { RecentlyDeleted } from './screens/RecentlyDeleted';
@@ -13,6 +14,7 @@ import { shareNote } from './utils/sharing';
 type ListScreen = 'list' | 'deleted';
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const { notes, active, deleted, now, importNotes, createNote, updateNote, deleteNote, recoverNote,
     permanentlyDeleteNote, togglePin, storageError, storageBlocked, storageConflict, retrySave } = useNotes();
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -184,7 +186,7 @@ export default function App() {
       <div className={'screen-stack screen-stack--' + screen + ' editor-source--' + editorSource}>
         <section className="screen screen--list" aria-label="Notes list" aria-hidden={screen !== 'list'} inert={screen !== 'list'}>
           <NotesList notebook={notes} onImport={importNotes} notes={results} total={active.length} deletedCount={deleted.length} query={query} onQueryChange={setQuery}
-            onCreate={newNote} onOpen={openNote} onDeleted={() => showList('deleted')} blocked={storageBlocked} headingRef={listHeading} />
+            onCreate={newNote} onOpen={openNote} onDeleted={() => showList('deleted')} blocked={storageBlocked} headingRef={listHeading} theme={theme} onThemeToggle={toggleTheme} />
         </section>
         <section className="screen screen--deleted" aria-label="Recently Deleted" aria-hidden={screen !== 'deleted'} inert={screen !== 'deleted'}>
           <RecentlyDeleted notes={deleted} now={now} onBack={() => showList()} onOpen={openNote} headingRef={deletedHeading} />

@@ -43,7 +43,7 @@ export function Transfer({ notes, onImport, blocked }: {
   return <>
     <button className="transfer-button" aria-label="Export or import notes" title="Export or import notes" disabled={blocked}
       onClick={() => { setIncoming(null); setMessage(''); dialog.current?.showModal(); }}>
-      <img className="app-brand-icon" src={import.meta.env.BASE_URL + 'icons/v2/icon-192.png'} alt="" width="32" height="32" />
+      <img className="app-brand-icon" src={import.meta.env.BASE_URL + 'icons/v2/icon-192.png?v=20261224-brand'} alt="" width="32" height="32" />
       <span>Move</span>
     </button>
     <dialog ref={dialog} className="classic-alert" aria-labelledby="transfer-title" onKeyDown={(event) => event.stopPropagation()}

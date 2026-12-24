@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 
-type IconName = 'plus' | 'trash' | 'compose' | 'chevron' | 'pin' | 'share' | 'search' | 'close';
+type IconName = 'plus' | 'trash' | 'compose' | 'chevron' | 'pin' | 'share' | 'search' | 'close' | 'sun' | 'moon';
 
 export function Icon({ name }: { name: IconName }) {
   return (
@@ -14,6 +14,8 @@ export function Icon({ name }: { name: IconName }) {
       {name === 'share' && <><path d="M10 7H4v14h16v-7" /><path d="M10 15c0-6 3-8 7-8V3l6 6-6 6v-4c-3 0-5 1-7 4Z" /></>}
       {name === 'search' && <><circle cx="10" cy="10" r="6" /><path d="m15 15 6 6" /></>}
       {name === 'close' && <path d="m7 7 10 10M17 7 7 17" />}
+      {name === 'sun' && <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></>}
+      {name === 'moon' && <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z" />}
     </svg>
   );
 }
@@ -34,7 +36,7 @@ export function ClassicNavigationBar({ title, left, right, headingRef }: {
 }) {
   return <header className="navigation-bar">
     <div className="navigation-bar__left">{left}</div>
-    <h1 ref={headingRef} tabIndex={-1} className="navigation-bar__title">{title}</h1>
+    <h1 ref={headingRef} tabIndex={-1} dir="auto" className="navigation-bar__title">{title}</h1>
     <div className="navigation-bar__right">{right}</div>
   </header>;
 }

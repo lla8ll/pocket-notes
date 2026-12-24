@@ -4,23 +4,28 @@ import type { Ref } from 'react';
 import { ClassicButton, ClassicNavigationBar, Icon } from '../components/ClassicControls';
 import { NoteListItem } from '../components/NoteListItem';
 import type { Note } from '../utils/notes';
+import type { Theme } from '../utils/theme';
 
-export function NotesList({ notebook, onImport, notes, total, deletedCount, query, onQueryChange, onCreate, onOpen, onDeleted, blocked, headingRef }: {
+export function NotesList({ notebook, onImport, notes, total, deletedCount, query, onQueryChange, onCreate, onOpen, onDeleted, blocked, headingRef, theme, onThemeToggle }: {
   notebook: Note[]; onImport: (incoming: Note[]) => boolean;
   notes: Note[]; total: number; deletedCount: number; query: string; onQueryChange: (query: string) => void;
   onCreate: () => void; onOpen: (note: Note) => void; onDeleted: () => void; blocked: boolean;
-  headingRef: Ref<HTMLHeadingElement>;
+  headingRef: Ref<HTMLHeadingElement>; theme: Theme; onThemeToggle: () => void;
 }) {
   const search = useRef<HTMLInputElement>(null);
   const searching = query.trim().length > 0;
   return <>
     <ClassicNavigationBar title="Pocket Notes" headingRef={headingRef} left={
       <Transfer notes={notebook} onImport={onImport} blocked={blocked} />
-    } right={
+    } right={<>
+      <ClassicButton className="theme-toggle" aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={onThemeToggle}>
+        <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+      </ClassicButton>
       <ClassicButton aria-label="New note" title="New note" onClick={onCreate} disabled={blocked}>
         <Icon name="plus" />
       </ClassicButton>
-    } />
+    </>} />
     <div className="notepad-binding" aria-hidden="true" />
     <div className="classic-search" role="search">
       <Icon name="search" />
