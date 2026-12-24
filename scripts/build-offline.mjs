@@ -3,9 +3,30 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = path.resolve('dist');
+// GitHub Pages and offline HTML do not receive Vercel's response headers.
+// Derive their enforceable early meta policy from the production policy;
+// frame-ancestors is header-only, so omit it here (Vercel retains it).
+const config = JSON.parse(await readFile('vercel.json', 'utf8'));
+const headerPolicy = config.headers.find(rule => rule.source === '/(.*)').headers
+  .find(header => header.key === 'Content-Security-Policy').value;
+const metaPolicy = headerPolicy.split(';').map(part => part.trim())
+  .filter(part => part && !part.startsWith('frame-ancestors ')).join('; ');
+for (const name of ['index.html', 'privacy.html', '404.html']) {
+  const file = path.join(root, name);
+  const markup = await readFile(file, 'utf8');
+  const anchor = '<meta charset="UTF-8" />';
+  if (!markup.includes(anchor)) throw new Error('Missing early charset in ' + name);
+  await writeFile(file, markup.replace(anchor, anchor +
+    '\n    <meta http-equiv="Content-Security-Policy" content="' + metaPolicy.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '" />' +
+    '\n    <meta name="referrer" content="no-referrer" />'));
+}
 const files = (await readdir(root, { recursive: true, withFileTypes: true }))
   .filter((file) => file.isFile() && file.name !== 'sw.js')
   .map((file) => path.relative(root, path.join(file.parentPath, file.name)).replaceAll('\\', '/'))
+  // Association metadata is retrieved by Android from the primary host, not
+  // by the offline notebook. GitHub Pages may omit dotfiles (404). Do not
+  // let an unavailable non-shell file fail the entire cache.addAll install.
+  .filter(file => file !== '.well-known/assetlinks.json')
   .sort();
 const hash = createHash('sha256');
 for (const file of files) hash.update(file).update(await readFile(path.join(root, file)));
