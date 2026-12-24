@@ -12,7 +12,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/build-offline.mjs",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test tests/notes.test.ts tests/android-release.test.mjs",
+    "test": "node --experimental-strip-types --test tests/notes.test.ts tests/android-release.test.mjs tests/contrast.test.mjs",
     "test:build": "node --test tests/deployment.test.mjs",
     "check": "npm test && npm run build && npm run test:build"
   },
