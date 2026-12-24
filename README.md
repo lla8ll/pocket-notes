@@ -81,7 +81,7 @@ Pocket Notes تطبيق ملاحظات ويب (PWA) يستعيد روح تطبي
 | الخط | Patrick Hand محلي عبر Fontsource (دون طلبات خارجية) |
 | التخزين | `localStorage` بمفتاح `classic-pocket-notes:v1` |
 | العمل دون اتصال | Service Worker مولّد من البناء ببصمة محتوى |
-| الاختبارات | Node test runner — 50 اختبارًا |
+| الاختبارات | Node test runner — 55 اختبارًا |
 | النشر | Vercel (الإنتاج) + GitHub Pages اختياري |
 | أندرويد | Trusted Web Activity عبر Bubblewrap |
 
@@ -100,7 +100,7 @@ npm run dev
 | --- | --- |
 | `npm ci` | تثبيت الإصدارات المحددة في `package-lock.json` |
 | `npm run dev` | خادم التطوير (Vite) |
-| `npm test` | اختبارات منطق الملاحظات والتخزين والمشاركة (37) |
+| `npm test` | اختبارات منطق الملاحظات والتخزين والمشاركة وحاجز إصدار أندرويد (42) |
 | `npm run build` | فحص TypeScript وبناء الواجهة وملف العمل دون اتصال داخل `dist/` |
 | `npm run test:build` | فحص ناتج البناء والمسارات والأيقونات وService Worker (13، يُنفَّذ بعد البناء) |
 | `npm run check` | الاختبارات ثم البناء ثم اختبارات النشر |
@@ -155,13 +155,15 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 ## تطبيق أندرويد (TWA)
 
-يُبنى ملف APK عبر Trusted Web Activity (Bubblewrap): ملف `twa-manifest.json` يعرّف التطبيق (`com.threebot.pocketnotes`)، وworkflow ‏`.github/workflows/android-twa.yml` يبنيه في GitHub Actions عند التشغيل اليدوي أو عند تغيير ملفات الأندرويد على `main`. الناتج artifact باسم `pocket-notes-android-release` عند توفر أسرار التوقيع (أو `-debug` عند غيابها) ويحتوي `app-release-signed.apk` للتثبيت المباشر و`app-release-bundle.aab` لمتجر Google Play مستقبلًا.
+يُبنى ملف APK عبر Trusted Web Activity (Bubblewrap): ملف `twa-manifest.json` يعرّف التطبيق (`com.threebot.pocketnotes`)، ويشغّل workflow ‏`.github/workflows/android-twa.yml` البناء يدويًا أو عند تغيير ملف تعريف TWA على `main`. تُطبَّع خانة إصدار Bubblewrap مؤقتًا داخل نسخة عمل البناء فقط، ويحتوي الناتج artifact باسم `pocket-notes-android-release` عند توفر بيانات التوقيع (أو `-debug` عند غيابها) على `app-release-signed.apk` للتثبيت المباشر و`app-release-bundle.aab` لمتجر Google Play مستقبلًا. البناء العادي لا ينشر إصدارًا.
 
-تُوقَّع النسخة بمفتاح إصدار ثابت محفوظ كأسرار في GitHub Actions (`KEYSTORE_BASE64` وكلمتا مروره)، وبصمته منشورة في `public/.well-known/assetlinks.json` لتحقق روابط التطبيق، فتظهر تجربة TWA كاملة دون شريط عنوان. عند غياب الأسرار يعود البناء إلى مفتاح تجريبي مؤقت.
+يعيد البناء توليد مفتاح الإصدار الثابت بالطريقة الحتمية الحالية من سر `RELEASE_KEYSTORE_PASSWORD` مع `RELEASE_KEY_PASSWORD`؛ تغيير السر يغيّر هوية التوقيع، فلا تغيّره. تُنشر بصمة الشهادة في `public/.well-known/assetlinks.json` لتحقق الروابط وعرض TWA دون شريط عنوان عند نجاح التحقق. عند غياب بيانات التوقيع، يبقى البناء التجريبي artifact فقط ولا يُنشر مطلقًا.
+
+لنشر **إصدار جديد** فقط، حدّث إصدار TWA ورقم بنائه أولًا ثم شغّل `android-twa` يدويًا من فرع `main` مع اختيار `publish_release`. يتحقق البناء من هوية وإصدار APK وAAB وتوقيعهما وبصمتهما، ثم يعيد جزء النشر التحقق من تجزئات الملفين وبصمة الموقع الحي وغياب الوسم والإصدار قبل إنشاء وسم جديد؛ لا يمكن استبدال إصدار سابق أو ملفاته من المهمة. الإصدار الحالي `v1.0.0` يبقى كما هو.
 
 ## الأمان والصيانة
 
-- إجراءات GitHub Actions مثبّتة ببصمة SHA كاملة وبصلاحيات `contents: read`، وDependabot يحدّث الحزم والإجراءات أسبوعيًا.
+- إجراءات GitHub Actions مثبّتة ببصمة SHA كاملة. البناء والتحقق بصلاحية `contents: read`، ومهمة نشر إصدار أندرويد الجديدة وحدها تملك `contents: write`. يحدّث Dependabot الحزم والإجراءات أسبوعيًا.
 - لا أسرار في المستودع: ملفات مفاتيح التوقيع والأسرار مستبعدة في `.gitignore`، وسياسة الإبلاغ الخاصة في [SECURITY.md](SECURITY.md).
 - تراخيص المكونات المضمّنة في `public/licenses/`.
 
