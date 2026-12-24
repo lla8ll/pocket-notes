@@ -3,6 +3,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 
 const dist = path.resolve('dist');
 const html = await readFile(path.join(dist, 'index.html'), 'utf8');
@@ -113,7 +114,7 @@ test('deployed metadata and icon formats identify Pocket Notes', async () => {
   assert.equal(manifest.short_name, 'Pocket Notes');
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
   const icons = [
-    ...manifest.icons.map((icon) => [icon.src.replace(/^\.\//, ''), Number(icon.sizes.split('x')[0])]),
+    ...manifest.icons.map((icon) => [new URL(icon.src, 'https://example.test/').pathname.slice(1), Number(icon.sizes.split('x')[0])]),
     ['icons/v2/apple-touch-icon.png', 180],
     ...[16, 32, 48].map((size) => [`icons/v2/favicon-${size}.png`, size]),
   ];
@@ -204,7 +205,7 @@ test('production identity and response headers protect the local notebook', asyn
 test('privacy page uses the portable local icon', async () => {
   const privacy = await readFile(path.join(dist, 'privacy.html'), 'utf8');
   const icon = privacy.match(/<link rel="icon" href="([^"]+)"/)?.[1];
-  assert.equal(icon, './icons/v2/favicon.ico');
+  assert.equal(icon, './icons/v2/favicon.ico?v=20261224-brand');
   await localFile(new URL(icon, 'https://example.test/pocket-notes/privacy.html'), new URL('https://example.test/pocket-notes/'));
 });
 
@@ -215,4 +216,56 @@ test('offline navigation serves privacy and a branded 404 instead of the app she
   const notFound = await readFile(path.join(dist, '404.html'), 'utf8');
   assert.match(notFound, /Pocket Notes/);
   assert.match(notFound, /href="\.\/"/);
+});
+
+
+test('approved brand original is exact and icon identity is consistent across web, PWA and TWA', async () => {
+  const original = await readFile('assets/branding/pocket-notes-original.png');
+  assert.equal(createHash('sha256').update(original).digest('hex'), 'ce831f34a8f754798027b438df03cc48e1ba4b33962b27bc44354dcc77e2731c');
+  assert.equal(original.readUInt32BE(16), 1254);
+  assert.equal(original.readUInt32BE(20), 1254);
+  const version = '?v=20261224-brand';
+  assert.ok(manifest.icons.every(icon => icon.src.endsWith(version)));
+  assert.equal(manifest.id, './');
+  assert.equal(manifest.scope, './');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.theme_color, '#07112E');
+  const twa = JSON.parse(await readFile('twa-manifest.json', 'utf8'));
+  assert.equal(twa.packageId, 'com.threebot.pocketnotes');
+  assert.equal(twa.host, 'pkt-notes.vercel.app');
+  assert.equal(twa.appVersionName, '1.0.0');
+  assert.equal(twa.appVersionCode, 1);
+  assert.deepEqual(twa.signingKey, { alias: 'pocketnotes', path: './android.keystore' });
+  assert.equal(twa.iconUrl, 'https://pkt-notes.vercel.app/icons/v2/icon-512.png' + version);
+  assert.equal(twa.maskableIconUrl, 'https://pkt-notes.vercel.app/icons/v2/icon-maskable-512.png' + version);
+  assert.equal(twa.backgroundColor, '#07112E');
+  assert.ok(html.includes('icons/v2/apple-touch-icon.png' + version));
+  assert.ok(html.includes('icons/v2/favicon.ico' + version));
+  assert.ok(html.includes('icons/v2/icon-512.png' + version));
+  const transfer = await readFile('src/components/Transfer.tsx', 'utf8');
+  assert.ok(transfer.includes('icons/v2/icon-192.png' + version));
+  for (const page of ['privacy.html','404.html']) {
+    const data = await readFile(path.join(dist, page), 'utf8');
+    assert.ok(data.includes('icons/v2/favicon.ico' + version));
+    assert.ok(data.includes('icons/v2/icon-192.png' + version));
+    assert.ok(data.includes('./brand-page.css'));
+    assert.match(data, /lang="ar" dir="rtl"/);
+  }
+  assert.match(worker,/brand-page\.css/);
+  const scope = new URL('https://example.test/pocket-notes/');
+  const harness = workerHarness(scope.href);
+  await harness.lifecycle('install');
+  harness.setOnline(false);
+  for (const icon of manifest.icons) {
+    const url = new URL(icon.src, scope);
+    const response = await harness.request(url.href);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.deepEqual(bytes, await readFile(await localFile(url, scope)));
+  }
+  assert.equal(createHash('sha256').update(await readFile('public/.well-known/assetlinks.json')).digest('hex'),
+    '4c081a5121af21db38ef844425e3cd1935ee55b1ca8e316abc2baac16cf03f04');
+  assert.equal(createHash('sha256').update(await readFile('scripts/gen-signing-keystore.py')).digest('hex'),
+    'cebf82cc1c149b5978263796ba37b308d67ef9887084aabcb68a65d93145f787');
+
 });
