@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { activeNotes, applyNoteAction, DAY_MS, decodeNotes, deletedNotes, encodeNotes, getPreview,
   getTitle, isExpired, purgeExpired, remainingDays, remainingLabel, RETENTION_MS, sortNotes, STORAGE_KEY } from '../src/utils/notes.ts';
 import type { Note } from '../src/utils/notes.ts';
-import { mergeNotebook, readNotebook, resolveConflict, writeNotebook } from '../src/utils/storage.ts';
+import { mergeConflict, mergeNotebook, readNotebook, resolveConflict, writeNotebook } from '../src/utils/storage.ts';
 import { copyNote, shareNote } from '../src/utils/sharing.ts';
 
 const first: Note = { id: 'a', content: 'First\nA second line', createdAt: '2026-09-09T09:00:00Z', updatedAt: '2026-09-09T09:00:00Z', deletedAt: null, isPinned: false };
@@ -282,12 +282,101 @@ test('cross-tab conflict merge keeps stored notes, local-only notes and differin
   const now = Date.parse('2026-12-21T01:00Z');
   const stored = [{ ...first, content: 'Stored edit' }, second];
   const current = [{ ...first, content: 'Unsaved edit' }, { ...second, id: 'c', content: 'Only here' }];
-  const merged = resolveConflict(current, stored, now);
+  const merged = resolveConflict(current, stored, now, encodeNotes([first]));
   assert.equal(merged.length, 4);
   assert.equal(merged.find((note) => note.id === 'a')?.content, 'Stored edit');
   assert.ok(merged.some((note) => note.id.startsWith('a-copy-') && note.content === 'Unsaved edit'));
   assert.ok(merged.some((note) => note.id === 'c'));
-  assert.deepEqual(resolveConflict(stored, stored, now), stored);
+  assert.deepEqual(resolveConflict(stored, stored, now, encodeNotes(stored)), stored);
+});
+
+test('cross-tab merge does not resurrect a remotely destroyed unchanged note', () => {
+  const base = [{ ...first, deletedAt }, second];
+  const local = [base[0], { ...second, content: 'My unrelated edit' }];
+  const stored = [second];
+  const merged = resolveConflict(local, stored, now, encodeNotes(base));
+  assert.deepEqual(merged, [local[1]]);
+});
+
+test('remote edits do not generate a copy of an unchanged local baseline note', () => {
+  const base = [first, second];
+  const local = [first, { ...second, isPinned: true }];
+  const stored = [{ ...first, content: 'Remote edit' }, second];
+  const merged = resolveConflict(local, stored, now, encodeNotes(base));
+  assert.deepEqual(merged, [stored[0], local[1]]);
+});
+
+test('local permanent deletion is retained when the remote tab only changes another note', () => {
+  const base = [{ ...first, deletedAt }, second];
+  const local = [second];
+  const stored = [base[0], { ...second, content: 'Remote edit' }];
+  assert.deepEqual(resolveConflict(local, stored, now, encodeNotes(base)), [stored[1]]);
+});
+
+test('when remote permanently deletes a genuinely edited local note only a new copy survives', () => {
+  const base = [first];
+  const local = [{ ...first, content: 'Unsaved distinct text' }];
+  const merged = resolveConflict(local, [], now, encodeNotes(base));
+  assert.equal(merged.length, 1);
+  assert.notEqual(merged[0].id, first.id);
+  assert.equal(merged[0].content, local[0].content);
+});
+
+test('identical concurrent edits merge once, and replaying a successful merge keeps no extra copies', () => {
+  const local = [{ ...first, content: 'Local' }];
+  const stored = [{ ...first, content: 'Remote' }];
+  const baseline = encodeNotes([first]);
+  const firstMerge = resolveConflict(local, stored, now, baseline);
+  assert.equal(firstMerge.length, 2);
+  assert.deepEqual(resolveConflict(local, local, now, baseline), local);
+  assert.deepEqual(resolveConflict(firstMerge, firstMerge, now, encodeNotes(firstMerge)), firstMerge);
+  assert.deepEqual(resolveConflict(local, firstMerge, now, baseline), firstMerge);
+});
+
+test('malformed conflict baseline must not silently reconstruct stale content', () => {
+  assert.throws(() => resolveConflict([first], [], now, '{invalid base'));
+});
+
+test('conflict persistence fails closed on a malformed baseline, remote data or storage write', () => {
+  const base = [first, second];
+  const current = [first, { ...second, content: 'Local edit' }];
+  const remote = encodeNotes([second]);
+  const originalCurrent = encodeNotes(current);
+  const storage = new MemoryStorage(remote);
+  assert.throws(() => mergeConflict(storage, current, '{broken base', now));
+  assert.equal(storage.value, remote);
+  assert.equal(storage.writes, 0);
+  storage.failWrite = true;
+  assert.throws(() => mergeConflict(storage, current, encodeNotes(base), now), /Quota exceeded/);
+  assert.equal(storage.value, remote);
+  assert.equal(storage.writes, 0);
+  assert.equal(encodeNotes(current), originalCurrent);
+  storage.failWrite = false;
+  storage.value = '{broken remote';
+  assert.throws(() => mergeConflict(storage, current, encodeNotes(base), now));
+  assert.equal(storage.value, '{broken remote');
+  assert.equal(storage.writes, 0);
+  storage.value = remote;
+  const merged = mergeConflict(storage, current, encodeNotes(base), now);
+  assert.deepEqual(merged.notes, [current[1]]);
+  assert.equal(merged.raw, storage.value);
+  assert.equal(storage.writes, 1);
+  assert.deepEqual(mergeConflict(storage, merged.notes, merged.raw, now).notes, merged.notes);
+});
+
+test('conflict copies never overwrite another note ID and keep trash status', () => {
+  const base = [first];
+  const local = [{ ...first, content: 'Distinct unsaved text', deletedAt }];
+  const collidingId = first.id + '-copy-' + Date.parse(first.updatedAt).toString(36) + '-1';
+  const unrelated = { ...second, id: collidingId };
+  const stored = [{ ...first, content: 'Remote edit' }, unrelated];
+  const merged = resolveConflict(local, stored, now, encodeNotes(base));
+  assert.equal(new Set(merged.map(note => note.id)).size, 3);
+  assert.deepEqual(merged.find(note => note.id === collidingId), unrelated);
+  const preserved = merged.find(note => note.content === local[0].content);
+  assert.ok(preserved);
+  assert.equal(preserved.deletedAt, deletedAt);
+  assert.equal(activeNotes(merged).length, 2);
 });
 
 test('an untouched empty note can be discarded, a written note cannot', () => {

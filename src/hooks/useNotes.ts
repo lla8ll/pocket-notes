@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { activeNotes, applyNoteAction, deletedNotes, purgeExpired, STORAGE_KEY } from '../utils/notes';
 import type { Note, NoteAction } from '../utils/notes';
-import { mergeNotebook, readNotebook, resolveConflict, writeNotebook } from '../utils/storage';
+import { mergeConflict, mergeNotebook, readNotebook, writeNotebook } from '../utils/storage';
 import type { NotebookSnapshot } from '../utils/storage';
 
 function loadNotes(): NotebookSnapshot & { blocked: boolean; error: string } {
@@ -41,7 +41,7 @@ export function useNotes() {
       const conflict = error instanceof Error && error.message === 'storage-conflict';
       setStorageConflict(conflict);
       setStorageError(conflict
-        ? 'Notes changed in another tab. Merge to keep both versions; differing edits are kept as copies.'
+        ? 'Notes changed in another tab. Merge to keep independent changes; conflicting text edits are kept as copies.'
         : 'Could not save on this device. Keep this page open and free some browser storage, then retry.');
     }
   }, []);
@@ -129,11 +129,10 @@ export function useNotes() {
     if (blocked.current) { refresh(); return; }
     if (!storageConflict) { commit(current.current); return; }
     try {
-      const loaded = readNotebook(localStorage);
-      const merged = purgeExpired(resolveConflict(current.current, loaded.notes));
-      lastRaw.current = writeNotebook(localStorage, merged, loaded.raw);
-      current.current = merged;
-      setNotes(merged);
+      const merged = mergeConflict(localStorage, current.current, lastRaw.current);
+      lastRaw.current = merged.raw;
+      current.current = merged.notes;
+      setNotes(merged.notes);
       dirty.current = false;
       setStorageConflict(false);
       setStorageError('');
