@@ -238,8 +238,8 @@ test('approved brand original is exact and icon identity is consistent across we
   const twa = JSON.parse(await readFile('twa-manifest.json', 'utf8'));
   assert.equal(twa.packageId, 'com.threebot.pocketnotes');
   assert.equal(twa.host, 'pkt-notes.vercel.app');
-  assert.equal(twa.appVersionName, '1.0.0');
-  assert.equal(twa.appVersionCode, 1);
+  assert.equal(twa.appVersionName, '1.1.0');
+  assert.equal(twa.appVersionCode, 2);
   assert.deepEqual(twa.signingKey, { alias: 'pocketnotes', path: './android.keystore' });
   assert.equal(twa.iconUrl, 'https://pkt-notes.vercel.app/icons/v2/icon-512.png' + version);
   assert.equal(twa.maskableIconUrl, 'https://pkt-notes.vercel.app/icons/v2/icon-maskable-512.png' + version);
