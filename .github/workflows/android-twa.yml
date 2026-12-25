@@ -137,11 +137,13 @@ jobs:
           AAB_SHA256: ${{ needs.build.outputs.aab_sha256 }}
         run: |
           set -euo pipefail
-          printf '%s  %s\n' "$APK_SHA256" app-release-signed.apk "$AAB_SHA256" app-release-bundle.aab | sha256sum -c -
+          printf '%s  %s\n' "$APK_SHA256" app-release-signed.apk "$AAB_SHA256" app-release-bundle.aab > SHA256SUMS
+          sha256sum -c SHA256SUMS
           tag="$(node scripts/verify-android-release.mjs --check-new-tag)"
+          node scripts/release-notes.mjs "${tag#v}" > release-notes.md
           # Create a new ref atomically: an existing tag is never updated even
           # if someone creates it after the preflight check.
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" --silent
-          gh release create "$tag" app-release-signed.apk app-release-bundle.aab \
+          gh release create "$tag" app-release-signed.apk app-release-bundle.aab SHA256SUMS \
             --verify-tag --title "Pocket Notes — الإصدار ${tag#v}" \
-            --notes "تطبيق أندرويد TWA موقّع؛ تم التحقق من هوية APK وAAB وبصمة assetlinks قبل النشر. الموقع: https://pkt-notes.vercel.app"
+            --notes-file release-notes.md

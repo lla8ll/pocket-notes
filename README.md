@@ -7,7 +7,7 @@
 **دفتر ملاحظات كلاسيكي على ورق أصفر مسطّر — محلي بالكامل، يعمل دون اتصال، ودون حساب.**
 
 [![الموقع](https://img.shields.io/badge/الموقع-pkt--notes.vercel.app-765033?style=flat-square)](https://pkt-notes.vercel.app)
-[![الإصدار](https://img.shields.io/badge/الإصدار-1.0.0-f7e69a?style=flat-square&labelColor=765033)](package.json)
+[![الإصدار](https://img.shields.io/badge/الإصدار-1.1.0-f7e69a?style=flat-square&labelColor=765033)](package.json)
 [![CI](https://img.shields.io/github/actions/workflow/status/lla8ll/pocket-notes/pages.yml?branch=main&style=flat-square&label=CI)](https://github.com/lla8ll/pocket-notes/actions)
 [![PWA](https://img.shields.io/badge/PWA-قابل_للتثبيت-4c8bf5?style=flat-square)](https://pkt-notes.vercel.app)
 [![الخصوصية](https://img.shields.io/badge/البيانات-على_جهازك_فقط-2e7d32?style=flat-square)](https://pkt-notes.vercel.app/privacy.html)
@@ -204,7 +204,7 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 يعيد البناء توليد مفتاح الإصدار الثابت بالطريقة الحتمية الحالية من سر `RELEASE_KEYSTORE_PASSWORD` مع `RELEASE_KEY_PASSWORD`؛ تغيير السر يغيّر هوية التوقيع، فلا تغيّره. تُنشر بصمة الشهادة في `public/.well-known/assetlinks.json` لتحقق الروابط وعرض TWA دون شريط عنوان عند نجاح التحقق. عند غياب بيانات التوقيع، يبقى البناء التجريبي artifact فقط ولا يُنشر مطلقًا.
 
-لنشر **إصدار جديد** فقط، حدّث إصدار TWA ورقم بنائه أولًا ثم شغّل `android-twa` يدويًا من فرع `main` مع اختيار `publish_release`. يتحقق البناء من هوية وإصدار APK وAAB وتوقيعهما وبصمتهما، ثم يعيد جزء النشر التحقق من تجزئات الملفين وبصمة الموقع الحي وغياب الوسم والإصدار قبل إنشاء وسم جديد؛ لا يمكن استبدال إصدار سابق أو ملفاته من المهمة. الإصدار الحالي `v1.0.0` يبقى كما هو.
+لنشر **إصدار جديد** فقط، حدّث إصدار TWA ورقم بنائه أولًا ثم شغّل `android-twa` يدويًا من فرع `main` مع اختيار `publish_release`. يتحقق البناء من هوية وإصدار APK وAAB وتوقيعهما وبصمتهما، ثم يعيد جزء النشر التحقق من تجزئات الملفين وبصمة الموقع الحي وغياب الوسم والإصدار قبل إنشاء وسم جديد؛ لا يمكن استبدال إصدار سابق أو ملفاته من المهمة، ويُرفق بالإصدار ملف `SHA256SUMS` بتجزئات APK وAAB وتُؤخذ ملاحظاته من قسم الإصدار في [CHANGELOG.md](CHANGELOG.md). الإصدارات السابقة تبقى كما هي.
 
 ## الأمان والصيانة
 
@@ -228,7 +228,7 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 ## حالة المشروع
 
-الإصدار **1.0.0** مكتمل ومنشور: الموقع الرسمي على Vercel من فرع `main`، ونسخة بديلة على GitHub Pages، وإصدار أندرويد `v1.0.0` (APK وAAB موقّعان بمفتاح الإصدار الثابت وبصمة `assetlinks.json` حقيقية منشورة). لا مزامنة سحابية ولا حسابات عمدًا؛ أي تطوير لاحق يكون بطلب جديد دون كسر صيغة البيانات أو هوية التوقيع.
+الإصدار **1.1.0** مكتمل ومنشور: الموقع الرسمي على Vercel من فرع `main`، ونسخة بديلة على GitHub Pages، وإصدار أندرويد `v1.1.0` (APK وAAB موقّعان بمفتاح الإصدار الثابت نفسه وبصمة `assetlinks.json` حقيقية منشورة، مع ملف `SHA256SUMS`). سجل التغييرات في [CHANGELOG.md](CHANGELOG.md). لا مزامنة سحابية ولا حسابات عمدًا؛ أي تطوير لاحق يكون بطلب جديد دون كسر صيغة البيانات أو هوية التوقيع.
 
 ## الترخيص
 

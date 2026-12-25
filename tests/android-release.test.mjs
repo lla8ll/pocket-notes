@@ -19,6 +19,11 @@ test('android release workflow rejects implicit publishing and old tags', async 
   assert.match(workflow, /node scripts\/verify-android-release\.mjs/);
   assert.match(workflow, /node scripts\/verify-android-release\.mjs --check-new-tag/);
   assert.match(workflow, /gh release create/);
+  assert.match(workflow, /> SHA256SUMS/);
+  assert.match(workflow, /sha256sum -c SHA256SUMS/);
+  assert.match(workflow, /node scripts\/release-notes\.mjs "\$\{tag#v\}" > release-notes\.md/);
+  assert.match(workflow, /gh release create "\$tag" app-release-signed\.apk app-release-bundle\.aab SHA256SUMS/);
+  assert.match(workflow, /--notes-file release-notes\.md/);
 });
 
 test('android release identity verifies both signed artifacts against version and assetlinks', async () => {
@@ -51,11 +56,11 @@ test('android release identity verifies both signed artifacts against version an
     { aabCertificatePem: ANDROID_TEST_CERT_B },
     { aabSignature: 'jar is unsigned.' }, { aabSignature: 'jar verified.\nThis jar contains unsigned entries.' }
   ]) assert.throws(() => verifyReleaseIdentity(meta, { ...good, ...bad }));
-  assert.equal(releaseMetadata({ ...manifest, appVersion: '1.0.0' }, assetlinks).appVersionName, '1.0.0');
+  assert.equal(releaseMetadata({ ...manifest, appVersion: manifest.appVersionName }, assetlinks).appVersionName, manifest.appVersionName);
   const { appVersionName: _, ...legacy } = manifest;
-  assert.equal(releaseMetadata({ ...legacy, appVersion: '1.0.0' }, assetlinks).appVersionName, '1.0.0');
+  assert.equal(releaseMetadata({ ...legacy, appVersion: manifest.appVersionName }, assetlinks).appVersionName, manifest.appVersionName);
   assert.throws(() => releaseMetadata({ ...manifest, appVersion: '9.9.9' }, assetlinks));
-  assert.throws(() => releaseMetadata({ ...manifest, appVersionName: '1.0.0-debug' }, assetlinks));
+  assert.throws(() => releaseMetadata({ ...manifest, appVersionName: `${manifest.appVersionName}-debug` }, assetlinks));
   assert.throws(() => releaseMetadata({ ...manifest, packageId: 'com.invalid.app' }, assetlinks));
   assert.throws(() => releaseMetadata(manifest, assetlinks.map((entry) => ({ ...entry, relation: [] }))));
   assert.throws(() => releaseMetadata(manifest, assetlinks.map((entry) => ({ ...entry, relation: 'delegate_permission/common.handle_all_urls' }))));
@@ -77,6 +82,36 @@ test('android publishing verifies new tag and release absence and fails closed o
     await assert.rejects(assertNewReleaseTag({ ...base, fetchImpl: async () => ({ status: statuses.shift() }) }));
   }
   await assert.rejects(assertNewReleaseTag({ ...base, token: '', fetchImpl: absent }));
+});
+
+
+test('release version is unified across package, TWA manifest and changelog', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  const lock = JSON.parse(await readFile(new URL('../package-lock.json', import.meta.url), 'utf8'));
+  const manifest = JSON.parse(await readFile(new URL('../twa-manifest.json', import.meta.url), 'utf8'));
+  const changelog = await readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+  assert.equal(lock.version, pkg.version);
+  assert.equal(lock.packages[''].version, pkg.version);
+  assert.equal(manifest.appVersionName, pkg.version);
+  assert.ok(Number.isSafeInteger(manifest.appVersionCode) && manifest.appVersionCode > 1);
+  assert.match(changelog, new RegExp(`^## \\[${pkg.version.replaceAll('.', '\\.')}\\]`, 'm'));
+});
+
+test('release notes come from the changelog section and fail closed', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { buildReleaseNotes, extractChangelogSection } = await import('../scripts/release-notes.mjs');
+  const changelog = await readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  const notes = buildReleaseNotes(changelog, pkg.version);
+  assert.match(notes, new RegExp(`# Pocket Notes — الإصدار ${pkg.version.replaceAll('.', '\\.')}`));
+  assert.ok(notes.includes(extractChangelogSection(changelog, pkg.version)));
+  assert.match(notes, /SHA256SUMS/);
+  assert.match(notes, /com\.threebot\.pocketnotes/);
+  assert.throws(() => buildReleaseNotes(changelog, '9.9.9'));
+  assert.throws(() => buildReleaseNotes(changelog, 'v1.1.0'));
+  assert.throws(() => extractChangelogSection('## [1.2.3]\n\n## [1.2.2]\n- x\n', '1.2.3'));
 });
 
 // Self-signed synthetic public certificates; no production key material.
