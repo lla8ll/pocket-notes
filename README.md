@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/icons/v2/icon-192.png" width="112" height="112" alt="أيقونة Pocket Notes الرسمية من عائلة 3bot" />
+<img src="public/icons/v2/icon-192.png" width="112" height="112" alt="أيقونة Pocket Notes الرسمية من تطبيقات 3bot" />
 
 # Pocket Notes
 
@@ -146,7 +146,7 @@ scripts/build-offline.mjs  توليد Service Worker من أصول البناء 
 tests/                     اختبارات المنطق والنشر
 twa-manifest.json          تعريف تطبيق أندرويد (TWA)
 vercel.json                ترويسات الأمان على Vercel
-assets/branding/           الأيقونة الأصلية المعتمدة من عائلة 3bot
+assets/branding/           الأيقونة الأصلية المعتمدة من تطبيقات 3bot
 docs/                      دليل الهوية وسجلات التسليم والتحقق ولقطات الواجهة
 .github/workflows/         CI والبناء (pages.yml) وبناء أندرويد (android-twa.yml)
 SECURITY.md / LICENSE      سياسة الإبلاغ الأمني وترخيص MIT
@@ -225,6 +225,6 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 <div align="center">
 
-Pocket Notes جزء من عائلة تطبيقات **3bot** · صُنع ليكون دفترك الخاص الذي لا يغادر جهازك
+Pocket Notes جزء من تطبيقات **3bot** · صُنع ليكون دفترك الخاص الذي لا يغادر جهازك
 
 </div>
