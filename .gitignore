@@ -5,6 +5,8 @@ dist/
 .DS_Store
 Thumbs.db
 coverage/
+test-results/
+playwright-report/
 *.log
 
 # Local credentials, signing material and editor-specific files.

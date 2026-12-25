@@ -97,7 +97,7 @@ Pocket Notes تطبيق ملاحظات ويب (PWA) يستعيد روح تطبي
 | الخط | Patrick Hand محلي عبر Fontsource (دون طلبات خارجية) |
 | التخزين | `localStorage` بمفتاح `classic-pocket-notes:v1` |
 | العمل دون اتصال | Service Worker مولّد من البناء ببصمة محتوى |
-| الاختبارات | Node test runner — 66 اختبارًا |
+| الاختبارات | 66 اختبارًا باستخدام Node.js و6 اختبارات توافق باستخدام Playwright وWebKit |
 | النشر | Vercel (الإنتاج) + GitHub Pages اختياري |
 | أندرويد | Trusted Web Activity عبر Bubblewrap |
 
@@ -120,7 +120,20 @@ npm run dev
 | `npm run build` | فحص TypeScript وبناء الواجهة وملف العمل دون اتصال داخل `dist/` |
 | `npm run test:build` | فحص ناتج البناء والمسارات والأيقونات وService Worker والأيقونة الرسمية والسياسة المحلية (15، يُنفَّذ بعد البناء) |
 | `npm run check` | الاختبارات ثم البناء ثم اختبارات النشر |
+| `npm run test:webkit` | اختبار ناتج البناء على WebKit بإعدادات سطح المكتب والهاتف |
 | `npm run preview` | معاينة `dist/` عبر خادم محلي |
+
+### اختبارات WebKit
+
+بعد `npm ci`، ثبّت WebKit وتبعياته مرة واحدة ثم شغّل الفحوص التالية. يبدأ Playwright خادم المعاينة تلقائيًا على المنفذ 4173 ويوقفه بعد الاختبارات.
+
+```sh
+npx playwright install --with-deps webkit
+npm run check
+npm run test:webkit
+```
+
+يشغّل GitHub Actions اختبارات WebKit بعد نجاح `npm run check` وقبل نشر Pages. تغطي الاختبارات حفظ الملاحظات العربية والبحث والتثبيت والحذف والاستعادة والنسخ اليدوي. تحاكي إعدادات الهاتف جهاز iPhone 13، ولا تتحقق من لوحة المفاتيح أو نافذة المشاركة على جهاز فعلي.
 
 ## بنية المشروع
 
@@ -143,7 +156,7 @@ public/
   brand-page.css            هوية صفحات الخصوصية والخطأ
   .well-known/             assetlinks لتحقق روابط أندرويد
 scripts/build-offline.mjs  توليد Service Worker من أصول البناء الفعلية
-tests/                     اختبارات المنطق والنشر
+tests/                     اختبارات المنطق والنشر وتوافق المتصفح
 twa-manifest.json          تعريف تطبيق أندرويد (TWA)
 vercel.json                ترويسات الأمان على Vercel
 assets/branding/           الأيقونة الأصلية المعتمدة من تطبيقات 3bot
