@@ -86,7 +86,7 @@ for (const base of ['https://example.test/', 'https://example.test/pocket-notes/
     assert.ok(references.some((url) => url.endsWith('.js')));
     assert.ok(references.some((url) => url.endsWith('.css')));
     for (const reference of references) {
-      if (reference === 'https://pkt-notes.vercel.app/') {
+      if (reference === 'https://3bot-notes.vercel.app/') {
         assert.ok(html.includes('<link rel="canonical" href="' + reference + '"'));
         continue;
       }
@@ -108,11 +108,11 @@ for (const base of ['https://example.test/', 'https://example.test/pocket-notes/
   });
 }
 
-test('deployed metadata and icon formats identify Pocket Notes', async () => {
-  assert.match(html, /<title>Pocket Notes<\/title>/);
-  assert.match(html, /name="apple-mobile-web-app-title" content="Pocket Notes"/);
-  assert.equal(manifest.name, 'Pocket Notes');
-  assert.equal(manifest.short_name, 'Pocket Notes');
+test('deployed metadata and icon formats identify 3bot-notes', async () => {
+  assert.match(html, /<title>3bot-notes<\/title>/);
+  assert.match(html, /name="apple-mobile-web-app-title" content="3bot-notes"/);
+  assert.equal(manifest.name, '3bot-notes');
+  assert.equal(manifest.short_name, '3bot-notes');
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
   const icons = [
     ...manifest.icons.map((icon) => [new URL(icon.src, 'https://example.test/').pathname.slice(1), Number(icon.sizes.split('x')[0])]),
@@ -202,14 +202,14 @@ test('production identity and response headers protect the local notebook', asyn
   const csp = headers.find((item) => item.key === 'Content-Security-Policy').value;
   assert.match(csp, /script-src 'self';/);
   assert.match(csp, /frame-ancestors 'none'/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/pkt-notes\.vercel\.app\/" \/>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/3bot-notes\.vercel\.app\/" \/>/);
   assert.ok(!html.includes('netlify.app'));
 });
 
 test('privacy page uses the portable local icon', async () => {
   const privacy = await readFile(path.join(dist, 'privacy.html'), 'utf8');
   const icon = privacy.match(/<link rel="icon" href="([^"]+)"/)?.[1];
-  assert.equal(icon, './icons/v2/favicon.ico?v=20261224-brand');
+  assert.equal(icon, './icons/v2/favicon.ico?v=20261226-rebrand');
   await localFile(new URL(icon, 'https://example.test/pocket-notes/privacy.html'), new URL('https://example.test/pocket-notes/'));
 });
 
@@ -218,7 +218,7 @@ test('offline navigation serves privacy and a branded 404 instead of the app she
   assert.match(worker, /404\.html/);
   assert.match(worker, /skipWaiting/);
   const notFound = await readFile(path.join(dist, '404.html'), 'utf8');
-  assert.match(notFound, /Pocket Notes/);
+  assert.match(notFound, /3bot-notes/);
   assert.match(notFound, /href="\.\/"/);
 });
 
@@ -228,7 +228,7 @@ test('approved brand original is exact and icon identity is consistent across we
   assert.equal(createHash('sha256').update(original).digest('hex'), 'ce831f34a8f754798027b438df03cc48e1ba4b33962b27bc44354dcc77e2731c');
   assert.equal(original.readUInt32BE(16), 1254);
   assert.equal(original.readUInt32BE(20), 1254);
-  const version = '?v=20261224-brand';
+  const version = '?v=20261226-rebrand';
   assert.ok(manifest.icons.every(icon => icon.src.endsWith(version)));
   assert.equal(manifest.id, './');
   assert.equal(manifest.scope, './');
@@ -238,8 +238,8 @@ test('approved brand original is exact and icon identity is consistent across we
   const twa = JSON.parse(await readFile('twa-manifest.json', 'utf8'));
   assert.equal(twa.packageId, 'com.threebot.pocketnotes');
   assert.equal(twa.host, 'pkt-notes.vercel.app');
-  assert.equal(twa.appVersionName, '1.1.0');
-  assert.equal(twa.appVersionCode, 2);
+  assert.equal(twa.appVersionName, '1.1.1');
+  assert.equal(twa.appVersionCode, 3);
   assert.deepEqual(twa.signingKey, { alias: 'pocketnotes', path: './android.keystore' });
   assert.equal(twa.iconUrl, 'https://pkt-notes.vercel.app/icons/v2/icon-512.png' + version);
   assert.equal(twa.maskableIconUrl, 'https://pkt-notes.vercel.app/icons/v2/icon-maskable-512.png' + version);

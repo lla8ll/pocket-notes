@@ -106,3 +106,7 @@ Screenshots from the local synthetic browser:
 [light editor](screenshots/brand-mobile-editor-light.webp),
 [desktop editor](screenshots/brand-desktop-editor-dark.webp).
 Original before/after captures are retained in the review evidence packet.
+
+## 2026-12-26: 3bot-notes
+
+The active brand now uses `assets/branding/3bot-notes.jpg`; the originally approved artwork above remains preserved byte-for-byte for the historical record. The new badge reads **3bot-notes**. Active icon derivatives are rebuilt from this new source.

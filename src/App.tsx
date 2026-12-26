@@ -90,7 +90,7 @@ export default function App() {
     if (raw === null) return;
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
-    link.download = 'pocket-notes-rescue.json';
+    link.download = '3bot-notes-rescue.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   }
@@ -171,7 +171,7 @@ export default function App() {
   }
 
   return <div className="desktop-surface">
-    <main className="notes-app" aria-label="Pocket Notes"
+    <main className="notes-app" aria-label="3bot-notes"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && !confirmation && !copyOpen) {
           if (screen === 'editor') { event.preventDefault(); showList(editorSource); }

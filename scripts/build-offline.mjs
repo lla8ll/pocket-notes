@@ -59,7 +59,7 @@ self.addEventListener('fetch', (event) => {
       const page = relative === '' || relative === 'index.html' ? INDEX
         : new URL(relative === 'privacy.html' ? 'privacy.html' : '404.html', SCOPE).href;
       const cached = await cache.match(page) || await cache.match(INDEX);
-      return cached || new Response('Open Pocket Notes online once to enable offline access.', { status: 503 });
+      return cached || new Response('Open 3bot-notes online once to enable offline access.', { status: 503 });
     }));
   } else {
     const asset = new URL(url.pathname, SCOPE.origin).href;
