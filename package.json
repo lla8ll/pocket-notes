@@ -1,10 +1,10 @@
 {
-  "name": "pocket-notes",
-  "version": "1.1.0",
+  "name": "3bot-notes",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
-  "description": "Pocket Notes: a classic yellow-paper notebook with local saving, search, pins, sharing, offline access and 30-day recovery.",
-  "homepage": "https://pkt-notes.vercel.app",
+  "description": "3bot-notes: a classic yellow-paper notebook with local saving, search, pins, sharing, offline access and 30-day recovery.",
+  "homepage": "https://3bot-notes.vercel.app",
   "engines": {
     "node": ">=22.18.0"
   },

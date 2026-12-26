@@ -1,4 +1,4 @@
-# Security policy for pocket-notes
+# Security policy for 3bot-notes
 
 Please keep security reports private. Use GitHub's **Report a vulnerability** button under Security if available. Otherwise use a private contact channel listed by the maintainer. If none is available, request a private channel in an issue without including details.
 

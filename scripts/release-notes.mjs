@@ -20,7 +20,7 @@ export function extractChangelogSection(changelog, version) {
 
 export function buildReleaseNotes(changelog, version) {
   const section = extractChangelogSection(changelog, version);
-  return `# Pocket Notes — الإصدار ${version}
+  return `# 3bot-notes — الإصدار ${version}
 
 ${section}
 
@@ -32,7 +32,7 @@ ${section}
 - بنفس الحزمة \`com.threebot.pocketnotes\` ومفتاح توقيع الإصدار الثابت، فيُثبَّت تحديثًا فوق الإصدار السابق.
 - تحقق من سلامة الملفين بملف \`SHA256SUMS\` المرفق: \`sha256sum -c SHA256SUMS\`
 - تُحقق قبل النشر من هوية APK وAAB وإصدارهما وتوقيعهما وبصمة \`assetlinks\` على الموقع الحي.
-- الموقع: https://pkt-notes.vercel.app
+- الموقع: https://3bot-notes.vercel.app
 `;
 }
 

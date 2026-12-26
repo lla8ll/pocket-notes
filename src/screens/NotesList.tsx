@@ -15,7 +15,7 @@ export function NotesList({ notebook, onImport, notes, total, deletedCount, quer
   const search = useRef<HTMLInputElement>(null);
   const searching = query.trim().length > 0;
   return <>
-    <ClassicNavigationBar title="Pocket Notes" headingRef={headingRef} left={
+    <ClassicNavigationBar title="3bot-notes" headingRef={headingRef} left={
       <Transfer notes={notebook} onImport={onImport} blocked={blocked} />
     } right={<>
       <ClassicButton className="theme-toggle" aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}

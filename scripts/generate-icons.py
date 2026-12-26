@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate Pocket Notes icons from the unchanged user-provided image.
+"""Regenerate 3bot-notes icons from the rebranded icon; historic user-provided image is untouched.
 
 Optional asset-maintenance tool: requires Pillow (python -m pip install Pillow).
 It is not needed to run or build the app; generated icons are committed.
@@ -12,7 +12,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets/branding/pocket-notes-original.png"
+SOURCE = ROOT / "assets/branding/3bot-notes.jpg"
 ICONS = ROOT / "public/icons/v2"
 BACKGROUND = (7, 17, 46, 255)
 
@@ -40,7 +40,7 @@ def main() -> None:
         maskable = Image.new("RGBA", (size, size), BACKGROUND)
         maskable.alpha_composite(fitted(source, safe_size), ((size - safe_size) // 2,) * 2)
         maskable.convert("RGB").save(ICONS / f"icon-maskable-{size}.png", optimize=True)
-    print(f"Pocket Notes icons generated from {source.width}x{source.height} original artwork.")
+    print(f"3bot-notes icons generated from {source.width}x{source.height} original artwork.")
 
 
 if __name__ == "__main__":

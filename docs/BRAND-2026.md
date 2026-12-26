@@ -1,4 +1,6 @@
-# Pocket Notes · 3bot visual identity (2026-12-24)
+# 3bot-notes · 3bot visual identity
+
+The active identity since 2026-12-26 is documented at the end of this file. The sections below preserve the earlier Pocket Notes identity record from 2026-12-24.
 
 ## Source artwork and palette
 
@@ -106,3 +108,7 @@ Screenshots from the local synthetic browser:
 [light editor](screenshots/brand-mobile-editor-light.webp),
 [desktop editor](screenshots/brand-desktop-editor-dark.webp).
 Original before/after captures are retained in the review evidence packet.
+
+## 2026-12-26: 3bot-notes
+
+The active brand uses `assets/branding/3bot-notes.jpg` (JPEG, 1254 × 1254, SHA-256 `01bb358cbe5e854e3d61cbfbc8e77e84b41a1a10ccecbee8205523535232469f`); the originally approved artwork above remains preserved byte-for-byte for the historical record. The new badge reads **3bot-notes**. Active derivatives in `public/icons/v2/` are rebuilt from this source without changing its design: favicon 16/32/48 and ICO, Apple touch icon 180, PWA icons 192/512, and maskable icons 192/512.

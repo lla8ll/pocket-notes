@@ -1,4 +1,4 @@
-name: Check Pocket Notes and optionally deploy Pages
+name: Check 3bot-notes and optionally deploy Pages
 
 on:
   push:

@@ -105,7 +105,7 @@ test('release notes come from the changelog section and fail closed', async () =
   const changelog = await readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   const notes = buildReleaseNotes(changelog, pkg.version);
-  assert.match(notes, new RegExp(`# Pocket Notes — الإصدار ${pkg.version.replaceAll('.', '\\.')}`));
+  assert.match(notes, new RegExp(`# 3bot-notes — الإصدار ${pkg.version.replaceAll('.', '\\.')}`));
   assert.ok(notes.includes(extractChangelogSection(changelog, pkg.version)));
   assert.match(notes, /SHA256SUMS/);
   assert.match(notes, /com\.threebot\.pocketnotes/);
@@ -184,4 +184,33 @@ test('android publisher rechecks the real public assetlinks before a new tag', a
   await assert.rejects(assertLiveAssetlinks({ ...good, fetchImpl: async () => ({ ok: false, status: 503 }) }));
   await assert.rejects(assertLiveAssetlinks({ ...good, fetchImpl: async () => ({ ok: true, status: 200, json: async () => [] }) }));
   await assert.rejects(assertLiveAssetlinks({ ...good, verifiedFingerprint: '0'.repeat(64) }));
+});
+
+test('rebrand canonical identity uses new public URLs while preserving existing users and Android origin', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { createHash } = await import('node:crypto');
+  const root = new URL('../', import.meta.url);
+  const read = path => readFile(new URL(path, root), 'utf8');
+  const pkg = JSON.parse(await read('package.json'));
+  const manifest = JSON.parse(await read('public/manifest-v2.webmanifest'));
+  const twa = JSON.parse(await read('twa-manifest.json'));
+  assert.equal(pkg.name, '3bot-notes');
+  assert.equal(pkg.homepage, 'https://3bot-notes.vercel.app');
+  assert.equal(manifest.name, '3bot-notes');
+  assert.equal(manifest.short_name, '3bot-notes');
+  assert.equal(twa.name, '3bot-notes');
+  assert.equal(twa.launcherName, '3bot-notes');
+  // Changing these would strand local data or break install-over upgrades.
+  assert.equal(twa.host, 'pkt-notes.vercel.app');
+  assert.equal(twa.fullScopeUrl, 'https://pkt-notes.vercel.app/');
+  assert.equal(twa.packageId, 'com.threebot.pocketnotes');
+  assert.equal(twa.signingKey.alias, 'pocketnotes');
+  assert.match(await read('src/utils/notes.ts'), /STORAGE_KEY = 'classic-pocket-notes:v1'/);
+  assert.match(await read('scripts/gen-signing-keystore.py'), /pocket-notes-rsa-/);
+  assert.match(await read('scripts/gen-signing-keystore.py'), /NameOID.COMMON_NAME, "Pocket Notes"/);
+  assert.ok(JSON.parse(await read('public/.well-known/assetlinks.json'))[0].target.sha256_cert_fingerprints.includes('E2:22:FD:71:CB:0E:BD:8E:B0:B7:94:C7:1E:14:0B:CD:11:92:C9:1A:56:3E:27:05:52:F6:BF:F6:4B:FC:32:42'));
+  assert.match(await read('index.html'), /rel="canonical" href="https:\/\/3bot-notes\.vercel\.app\/"/);
+  assert.match(await read('public/privacy.html'), /https:\/\/github\.com\/lla8ll\/3bot-notes\/issues/);
+  assert.match(await read('src/components/Transfer.tsx'), /pkt-notes\.vercel\.app/);
+  assert.equal(createHash('sha256').update(await readFile(new URL('assets/branding/pocket-notes-original.png', root))).digest('hex'), 'ce831f34a8f754798027b438df03cc48e1ba4b33962b27bc44354dcc77e2731c');
 });

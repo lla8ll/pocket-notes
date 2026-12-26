@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="public/icons/v2/icon-192.png" width="112" height="112" alt="أيقونة Pocket Notes الرسمية من تطبيقات 3bot" />
+<img src="public/icons/v2/icon-192.png" width="112" height="112" alt="أيقونة 3bot-notes الرسمية من تطبيقات 3bot" />
 
-# Pocket Notes
+# 3bot-notes
 
 **دفتر ملاحظات كلاسيكي على ورق أصفر مسطّر — محلي بالكامل، يعمل دون اتصال، ودون حساب.**
 
-[![الموقع](https://img.shields.io/badge/الموقع-pkt--notes.vercel.app-765033?style=flat-square)](https://pkt-notes.vercel.app)
-[![الإصدار](https://img.shields.io/badge/الإصدار-1.1.0-f7e69a?style=flat-square&labelColor=765033)](package.json)
-[![CI](https://img.shields.io/github/actions/workflow/status/lla8ll/pocket-notes/pages.yml?branch=main&style=flat-square&label=CI)](https://github.com/lla8ll/pocket-notes/actions)
-[![PWA](https://img.shields.io/badge/PWA-قابل_للتثبيت-4c8bf5?style=flat-square)](https://pkt-notes.vercel.app)
-[![الخصوصية](https://img.shields.io/badge/البيانات-على_جهازك_فقط-2e7d32?style=flat-square)](https://pkt-notes.vercel.app/privacy.html)
+[![الموقع](https://img.shields.io/badge/الموقع-3bot--notes.vercel.app-765033?style=flat-square)](https://3bot-notes.vercel.app)
+[![الإصدار](https://img.shields.io/badge/الإصدار-1.1.1-f7e69a?style=flat-square&labelColor=765033)](package.json)
+[![CI](https://img.shields.io/github/actions/workflow/status/lla8ll/3bot-notes/pages.yml?branch=main&style=flat-square&label=CI)](https://github.com/lla8ll/3bot-notes/actions)
+[![PWA](https://img.shields.io/badge/PWA-قابل_للتثبيت-4c8bf5?style=flat-square)](https://3bot-notes.vercel.app)
+[![الخصوصية](https://img.shields.io/badge/البيانات-على_جهازك_فقط-2e7d32?style=flat-square)](https://3bot-notes.vercel.app/privacy.html)
 [![الترخيص](https://img.shields.io/badge/License-MIT-765033?style=flat-square)](LICENSE)
 
-[**افتح التطبيق**](https://pkt-notes.vercel.app) · [سياسة الخصوصية](https://pkt-notes.vercel.app/privacy.html) · [الإبلاغ عن مشكلة](https://github.com/lla8ll/pocket-notes/issues)
+[**افتح التطبيق**](https://3bot-notes.vercel.app) · [سياسة الخصوصية](https://3bot-notes.vercel.app/privacy.html) · [الإبلاغ عن مشكلة](https://github.com/lla8ll/3bot-notes/issues)
 
 </div>
 
@@ -21,15 +21,15 @@
 
 ## نبذة
 
-Pocket Notes تطبيق ملاحظات ويب (PWA) يستعيد روح تطبيق ملاحظات الآيفون الكلاسيكي قبل iOS 7: غلاف من هوية 3bot الكحلية أو الفاتحة، وورق أصفر مسطّر بخط هامش أحمر وخط يدوي دافئ كما في الدفتر الكلاسيكي. صُمم ليكون بسيطًا وسريعًا وخاصًا:
+3bot-notes تطبيق ملاحظات ويب (PWA) يستعيد روح تطبيق ملاحظات الآيفون الكلاسيكي قبل iOS 7: غلاف من هوية 3bot الكحلية أو الفاتحة، وورق أصفر مسطّر بخط هامش أحمر وخط يدوي دافئ كما في الدفتر الكلاسيكي. صُمم ليكون بسيطًا وسريعًا وخاصًا:
 
 - **محلي أولًا (local-first):** ملاحظاتك تُحفظ في متصفحك على جهازك فقط. لا حساب، لا خادم، لا قاعدة بيانات، لا تتبّع ولا إعلانات.
 - **يعمل دون اتصال:** بعد أول تحميل متصل، يعمل التطبيق كاملًا بلا شبكة ويمكن تثبيته على الشاشة الرئيسية.
 - **عربي وإنجليزي:** دعم كامل لاتجاه الكتابة التلقائي (RTL/LTR) داخل الملاحظات والعناوين.
 
-## لقطات من الموقع الحي
+## لقطات واجهة الدفتر
 
-تعرض هذه اللقطات الهوية الجديدة المنشورة على [الموقع الرسمي](https://pkt-notes.vercel.app)، والتُقطت في 24 ديسمبر 2026 باستخدام ملاحظات تجريبية فقط. يظهر الورق الأصفر المسطّر في الوضعين، فيما تتغيّر ألوان الغلاف والأدوات.
+التُقطت هذه اللقطات في 24 ديسمبر 2026 باستخدام ملاحظات تجريبية فقط، قبل إعادة التسمية إلى 3bot-notes؛ لذلك قد يظهر فيها الاسم أو الأيقونة السابقان، بينما تعرض واجهة الدفتر والورق الأصفر المسطّر في الوضعين. الموقع الرسمي الحالي هو [3bot-notes](https://3bot-notes.vercel.app).
 
 ### الجوال — واجهة بعرض 375 بكسل
 
@@ -45,7 +45,7 @@ Pocket Notes تطبيق ملاحظات ويب (PWA) يستعيد روح تطبي
 | [![قائمة الملاحظات على سطح المكتب بالوضع الداكن](docs/screenshots/brand-desktop-list-dark.webp)](docs/screenshots/brand-desktop-list-dark.webp) | [![قائمة الملاحظات على سطح المكتب بالوضع الفاتح](docs/screenshots/brand-desktop-list-light.webp)](docs/screenshots/brand-desktop-list-light.webp) |
 | [![محرر الورق الأصفر على سطح المكتب بالوضع الداكن](docs/screenshots/brand-desktop-editor-dark.webp)](docs/screenshots/brand-desktop-editor-dark.webp) | [![محرر الورق الأصفر على سطح المكتب بالوضع الفاتح](docs/screenshots/brand-desktop-editor-light.webp)](docs/screenshots/brand-desktop-editor-light.webp) |
 
-[الأيقونة الأصلية المعتمدة](assets/branding/pocket-notes-original.png) · [دليل الهوية والأصول والاختبارات](docs/BRAND-2026.md)
+[الأيقونة الجديدة](assets/branding/3bot-notes.jpg) · [الأصل التاريخي المحفوظ](assets/branding/pocket-notes-original.png) · [دليل الهوية والأصول والاختبارات](docs/BRAND-2026.md)
 
 ## الميزات
 
@@ -85,8 +85,8 @@ Pocket Notes تطبيق ملاحظات ويب (PWA) يستعيد روح تطبي
 
 - لا يرسل التطبيق محتوى ملاحظاتك إلى أي خادم، ولا يستخدم حسابات أو أدوات تتبّع أو إعلانات. التخزين المحلي والنسخ المصدّرة غير مشفّرين بالتطبيق؛ قد تتمكن إضافات المتصفح أو لوحة المفاتيح أو خدمات التدقيق الإملائي المفعّلة في جهازك من الوصول إلى النص بحسب إعداداتك.
 - ملف التصدير **غير مشفّر**؛ احفظه في مكان خاص ولا تشاركه.
-- مسح بيانات الموقع أو إلغاء تثبيت التطبيق يمسح الملاحظات نهائيًا؛ صدّر نسخة احتياطية من أي دفتر مهم.
-- التفاصيل الكاملة في [سياسة الخصوصية](https://pkt-notes.vercel.app/privacy.html).
+- مسح بيانات الموقع أو إلغاء تثبيت التطبيق يمحو الملاحظات؛ صدّر نسخة احتياطية من أي دفتر مهم. العنوان الجديد مستقلّ في التخزين المحلي، لذلك يبقى https://pkt-notes.vercel.app عاملاً دون تحويل إجباري؛ افتح العنوان القديم ثم استخدم Move → Export، واستورد الملف في العنوان الجديد عبر Move → Import. لا تُحذف ملاحظات العنوان القديم.
+- التفاصيل الكاملة في [سياسة الخصوصية](https://3bot-notes.vercel.app/privacy.html).
 
 ## التقنيات
 
@@ -97,7 +97,7 @@ Pocket Notes تطبيق ملاحظات ويب (PWA) يستعيد روح تطبي
 | الخط | Patrick Hand محلي عبر Fontsource (دون طلبات خارجية) |
 | التخزين | `localStorage` بمفتاح `classic-pocket-notes:v1` |
 | العمل دون اتصال | Service Worker مولّد من البناء ببصمة محتوى |
-| الاختبارات | 66 اختبارًا باستخدام Node.js و6 اختبارات توافق باستخدام Playwright وWebKit |
+| الاختبارات | اختبارات Node.js للمنطق والنشر، و6 اختبارات توافق باستخدام Playwright وWebKit |
 | النشر | Vercel (الإنتاج) + GitHub Pages اختياري |
 | أندرويد | Trusted Web Activity عبر Bubblewrap |
 
@@ -116,9 +116,9 @@ npm run dev
 | --- | --- |
 | `npm ci` | تثبيت الإصدارات المحددة في `package-lock.json` |
 | `npm run dev` | خادم التطوير (Vite) |
-| `npm test` | اختبارات منطق الملاحظات والتخزين والمشاركة وحاجز إصدار أندرويد وتباين الألوان والسمة (51) |
+| `npm test` | اختبارات منطق الملاحظات والتخزين والمشاركة وحاجز إصدار أندرويد وتباين الألوان والسمة |
 | `npm run build` | فحص TypeScript وبناء الواجهة وملف العمل دون اتصال داخل `dist/` |
-| `npm run test:build` | فحص ناتج البناء والمسارات والأيقونات وService Worker والأيقونة الرسمية والسياسة المحلية (15، يُنفَّذ بعد البناء) |
+| `npm run test:build` | فحص ناتج البناء والمسارات والأيقونات وService Worker والأيقونة الرسمية والسياسة المحلية (يُنفَّذ بعد البناء) |
 | `npm run check` | الاختبارات ثم البناء ثم اختبارات النشر |
 | `npm run test:webkit` | اختبار ناتج البناء على WebKit بإعدادات سطح المكتب والهاتف |
 | `npm run preview` | معاينة `dist/` عبر خادم محلي |
@@ -186,11 +186,11 @@ SECURITY.md / LICENSE      سياسة الإبلاغ الأمني وترخيص M
 
 ### Vercel (الإنتاج الحالي)
 
-الموقع الرسمي: **https://pkt-notes.vercel.app** — يُنشر تلقائيًا من فرع `main`، مع معاينة لكل طلب سحب. ترويسات الأمان في `vercel.json` تشمل CSP صارمة (`script-src 'self'` دون `unsafe-inline` أو `unsafe-eval`) ومنع التضمين في إطارات وعزل نافذة الفتح بين الأصول (`Cross-Origin-Opener-Policy: same-origin`) و`Referrer-Policy: no-referrer` وPermissions-Policy مقيّدة، و`Cache-Control: no-cache` لملف Service Worker.
+الموقع الرسمي: **https://3bot-notes.vercel.app** — يُنشر تلقائيًا من فرع `main`، مع معاينة لكل طلب سحب. ترويسات الأمان في `vercel.json` تشمل CSP صارمة (`script-src 'self'` دون `unsafe-inline` أو `unsafe-eval`) ومنع التضمين في إطارات وعزل نافذة الفتح بين الأصول (`Cross-Origin-Opener-Policy: same-origin`) و`Referrer-Policy: no-referrer` وPermissions-Policy مقيّدة، و`Cache-Control: no-cache` لملف Service Worker.
 
 ### GitHub Pages (اختياري)
 
-workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند الدفع إلى `main` أو فتح طلب سحب. النسخة البديلة متاحة حاليًا على [GitHub Pages](https://lla8ll.github.io/pocket-notes/)، ويُنشر إليها عند تفعيل المتغير `ENABLE_PAGES`. الموقع الرسمي الأساسي هو Vercel؛ **ملاحظات كل نطاق محفوظة على ذلك النطاق وحده**، ولا تنتقل تلقائيًا بينهما. استخدم زر Move للتصدير من النطاق القديم والاستيراد في النطاق المطلوب دون مسح أي بيانات. لإعادة تفعيل النشر إذا أُوقف لاحقًا:
+workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند الدفع إلى `main` أو فتح طلب سحب. بعد إعادة تسمية المستودع وتفعيل المتغير `ENABLE_PAGES`، تُنشر النسخة البديلة على [GitHub Pages](https://lla8ll.github.io/3bot-notes/). الموقع الرسمي الأساسي هو Vercel؛ **ملاحظات كل نطاق محفوظة على ذلك النطاق وحده**، ولا تنتقل تلقائيًا بينهما. استخدم زر Move للتصدير من النطاق القديم والاستيراد في النطاق المطلوب دون مسح أي بيانات. لإعادة تفعيل النشر إذا أُوقف لاحقًا:
 
 1. **Settings → Pages → Build and deployment → Source**: اختر **GitHub Actions**.
 2. **Settings → Secrets and variables → Actions → Variables**: أنشئ متغيرًا باسم `ENABLE_PAGES` وقيمة `true`.
@@ -200,7 +200,7 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 ## تطبيق أندرويد (TWA)
 
-يُبنى ملف APK عبر Trusted Web Activity (Bubblewrap): ملف `twa-manifest.json` يعرّف التطبيق (`com.threebot.pocketnotes`)، ويشغّل workflow ‏`.github/workflows/android-twa.yml` البناء يدويًا أو عند تغيير ملف تعريف TWA على `main`. تُطبَّع خانة إصدار Bubblewrap مؤقتًا داخل نسخة عمل البناء فقط، ويحتوي الناتج artifact باسم `pocket-notes-android-release` عند توفر بيانات التوقيع (أو `-debug` عند غيابها) على `app-release-signed.apk` للتثبيت المباشر و`app-release-bundle.aab` لمتجر Google Play مستقبلًا. البناء العادي لا ينشر إصدارًا.
+يُبنى ملف APK عبر Trusted Web Activity (Bubblewrap). يبقى المضيف الأساسي للأندرويد `pkt-notes.vercel.app` عمدًا لحماية ملاحظات المستخدمين الحاليين، فيما العنوان العام الجديد `3bot-notes.vercel.app` يعمل بالتوازي. ملف `twa-manifest.json` يعرّف التطبيق (`com.threebot.pocketnotes`)، ويشغّل workflow ‏`.github/workflows/android-twa.yml` البناء يدويًا أو عند تغيير ملف تعريف TWA على `main`. تُطبَّع خانة إصدار Bubblewrap مؤقتًا داخل نسخة عمل البناء فقط، ويحتوي الناتج artifact باسم `3bot-notes-android-release` عند توفر بيانات التوقيع (أو `-debug` عند غيابها) على `app-release-signed.apk` للتثبيت المباشر و`app-release-bundle.aab` لمتجر Google Play مستقبلًا. البناء العادي لا ينشر إصدارًا.
 
 يعيد البناء توليد مفتاح الإصدار الثابت بالطريقة الحتمية الحالية من سر `RELEASE_KEYSTORE_PASSWORD` مع `RELEASE_KEY_PASSWORD`؛ تغيير السر يغيّر هوية التوقيع، فلا تغيّره. تُنشر بصمة الشهادة في `public/.well-known/assetlinks.json` لتحقق الروابط وعرض TWA دون شريط عنوان عند نجاح التحقق. عند غياب بيانات التوقيع، يبقى البناء التجريبي artifact فقط ولا يُنشر مطلقًا.
 
@@ -228,7 +228,7 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 ## حالة المشروع
 
-الإصدار **1.1.0** مكتمل ومنشور: الموقع الرسمي على Vercel من فرع `main`، ونسخة بديلة على GitHub Pages، وإصدار أندرويد `v1.1.0` (APK وAAB موقّعان بمفتاح الإصدار الثابت نفسه وبصمة `assetlinks.json` حقيقية منشورة، مع ملف `SHA256SUMS`). سجل التغييرات في [CHANGELOG.md](CHANGELOG.md). لا مزامنة سحابية ولا حسابات عمدًا؛ أي تطوير لاحق يكون بطلب جديد دون كسر صيغة البيانات أو هوية التوقيع.
+الإصدار **1.1.1** هو نسخة المصدر الحالية؛ أحدث إصدار أندرويد منشور سابقًا هو `v1.1.0` (APK وAAB موقّعان بمفتاح الإصدار الثابت نفسه وبصمة `assetlinks.json` حقيقية منشورة، مع ملف `SHA256SUMS`). سجل التغييرات في [CHANGELOG.md](CHANGELOG.md). لا مزامنة سحابية ولا حسابات عمدًا؛ أي تطوير لاحق يكون بطلب جديد دون كسر صيغة البيانات أو هوية التوقيع.
 
 ## الترخيص
 
@@ -238,6 +238,6 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 <div align="center">
 
-Pocket Notes جزء من تطبيقات **3bot** · صُنع ليكون دفترك الخاص الذي لا يغادر جهازك
+3bot-notes جزء من تطبيقات **3bot** · صُنع ليكون دفترك الخاص الذي لا يغادر جهازك
 
 </div>

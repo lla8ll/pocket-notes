@@ -76,7 +76,7 @@ jobs:
             keytool -genkeypair -v -keystore android.keystore -alias pocketnotes \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass android -keypass android \
-              -dname "CN=Pocket Notes Debug, O=3bot, C=SA"
+              -dname "CN=3bot-notes Debug, O=3bot, C=SA"
             echo "SIGNING=debug" >> "$GITHUB_ENV"
             echo "KEYSTORE_PASSWORD=android" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=android" >> "$GITHUB_ENV"
@@ -107,7 +107,7 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: pocket-notes-android-${{ env.SIGNING }}
+          name: 3bot-notes-android-${{ env.SIGNING }}
           path: |
             app-release-bundle.aab
             app-release-signed.apk
@@ -127,7 +127,7 @@ jobs:
           node-version: 22
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: pocket-notes-android-release
+          name: 3bot-notes-android-release
       - name: Publish a new GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -145,5 +145,5 @@ jobs:
           # if someone creates it after the preflight check.
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" --silent
           gh release create "$tag" app-release-signed.apk app-release-bundle.aab SHA256SUMS \
-            --verify-tag --title "Pocket Notes — الإصدار ${tag#v}" \
+            --verify-tag --title "3bot-notes — الإصدار ${tag#v}" \
             --notes-file release-notes.md
