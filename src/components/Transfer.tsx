@@ -10,7 +10,6 @@ export function Transfer({ notes, onImport, blocked }: {
   const input = useRef<HTMLInputElement>(null);
   const [incoming, setIncoming] = useState<Note[] | null>(null);
   const [message, setMessage] = useState('');
-  const isPreviousAddress = window.location.hostname === 'pkt-notes.vercel.app';
   const merged = incoming ? mergeNotebook(notes, incoming) : notes;
   const addedNotes = merged.slice(notes.length);
   const added = addedNotes.length;
@@ -51,9 +50,7 @@ export function Transfer({ notes, onImport, blocked }: {
       onClose={() => { if (input.current) input.current.value = ''; setIncoming(null); }}>
       <h2 id="transfer-title">Move notes</h2>
       <p>Exports include Recently Deleted. Keep the unencrypted file private.</p>
-      {isPreviousAddress
-        ? <p>You are on the previous address. Export your notebook here with Move, then open <a href="https://3bot-notes.vercel.app/" target="_blank" rel="noreferrer noopener">3bot-notes</a> and import it there. Each address keeps its own notes; nothing is moved automatically or deleted here.</p>
-        : <p>Moving from the previous address? Open <a href="https://pkt-notes.vercel.app/" target="_blank" rel="noreferrer noopener">the previous site</a>, export your notebook with Move, then import it here. Each address keeps its own notes; nothing is moved automatically.</p>}
+      <p>Notes live in this browser on this site. To move them to another device or browser, export your notebook here, then import the file there. Nothing is moved automatically.</p>
       <input ref={input} type="file" hidden accept=".json,application/json" onChange={(event) => {
         const file = event.target.files?.[0];
         if (file) void read(file);
