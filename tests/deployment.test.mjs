@@ -240,12 +240,12 @@ test('historical and active brand originals are exact and icon identity is consi
   assert.equal(manifest.theme_color, '#07112E');
   const twa = JSON.parse(await readFile('twa-manifest.json', 'utf8'));
   assert.equal(twa.packageId, 'com.threebot.pocketnotes');
-  assert.equal(twa.host, 'pkt-notes.vercel.app');
+  assert.equal(twa.host, '3bot-notes.vercel.app');
   assert.equal(twa.appVersionName, '1.1.1');
   assert.equal(twa.appVersionCode, 3);
   assert.deepEqual(twa.signingKey, { alias: 'pocketnotes', path: './android.keystore' });
-  assert.equal(twa.iconUrl, 'https://pkt-notes.vercel.app/icons/v2/icon-512.png' + version);
-  assert.equal(twa.maskableIconUrl, 'https://pkt-notes.vercel.app/icons/v2/icon-maskable-512.png' + version);
+  assert.equal(twa.iconUrl, 'https://3bot-notes.vercel.app/icons/v2/icon-512.png' + version);
+  assert.equal(twa.maskableIconUrl, 'https://3bot-notes.vercel.app/icons/v2/icon-maskable-512.png' + version);
   assert.equal(twa.backgroundColor, '#07112E');
   assert.ok(html.includes('icons/v2/apple-touch-icon.png' + version));
   assert.ok(html.includes('icons/v2/favicon.ico' + version));

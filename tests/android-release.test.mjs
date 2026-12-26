@@ -176,7 +176,7 @@ test('android publisher rechecks the real public assetlinks before a new tag', a
   const metadata = releaseMetadata(manifest, assetlinks);
   const good = { manifest, metadata, verifiedFingerprint: metadata.pins[0] };
   await assertLiveAssetlinks({ ...good, fetchImpl: async (url, options) => {
-    assert.equal(url, 'https://pkt-notes.vercel.app/.well-known/assetlinks.json');
+    assert.equal(url, 'https://3bot-notes.vercel.app/.well-known/assetlinks.json');
     assert.equal(options.redirect, 'error');
     assert.equal(options.headers.Authorization, undefined);
     return { ok: true, status: 200, json: async () => assetlinks };
@@ -200,9 +200,10 @@ test('rebrand canonical identity uses new public URLs while preserving existing 
   assert.equal(manifest.short_name, '3bot-notes');
   assert.equal(twa.name, '3bot-notes');
   assert.equal(twa.launcherName, '3bot-notes');
-  // Changing these would strand local data or break install-over upgrades.
-  assert.equal(twa.host, 'pkt-notes.vercel.app');
-  assert.equal(twa.fullScopeUrl, 'https://pkt-notes.vercel.app/');
+  // Package identity and signing alias keep install-over upgrades working;
+  // the Android host is the current 3bot-notes address.
+  assert.equal(twa.host, '3bot-notes.vercel.app');
+  assert.equal(twa.fullScopeUrl, 'https://3bot-notes.vercel.app/');
   assert.equal(twa.packageId, 'com.threebot.pocketnotes');
   assert.equal(twa.signingKey.alias, 'pocketnotes');
   assert.match(await read('src/utils/notes.ts'), /STORAGE_KEY = 'classic-pocket-notes:v1'/);
@@ -211,6 +212,6 @@ test('rebrand canonical identity uses new public URLs while preserving existing 
   assert.ok(JSON.parse(await read('public/.well-known/assetlinks.json'))[0].target.sha256_cert_fingerprints.includes('E2:22:FD:71:CB:0E:BD:8E:B0:B7:94:C7:1E:14:0B:CD:11:92:C9:1A:56:3E:27:05:52:F6:BF:F6:4B:FC:32:42'));
   assert.match(await read('index.html'), /rel="canonical" href="https:\/\/3bot-notes\.vercel\.app\/"/);
   assert.match(await read('public/privacy.html'), /https:\/\/github\.com\/lla8ll\/3bot-notes\/issues/);
-  assert.match(await read('src/components/Transfer.tsx'), /pkt-notes\.vercel\.app/);
+  assert.doesNotMatch(await read('src/components/Transfer.tsx'), /pkt-notes\.vercel\.app/);
   assert.equal(createHash('sha256').update(await readFile(new URL('assets/branding/pocket-notes-original.png', root))).digest('hex'), 'ce831f34a8f754798027b438df03cc48e1ba4b33962b27bc44354dcc77e2731c');
 });

@@ -64,9 +64,9 @@ export function verifyReleaseIdentity(metadata, { apkBadging, apkSignerPem, aabP
 }
 
 export async function assertLiveAssetlinks({ manifest, metadata, verifiedFingerprint, fetchImpl = fetch }) {
-  requireCheck(manifest.host === 'pkt-notes.vercel.app', 'Unexpected Android host');
+  requireCheck(manifest.host === '3bot-notes.vercel.app', 'Unexpected Android host');
   requireCheck(metadata.pins.includes(verifiedFingerprint), 'Verified APK fingerprint is absent from source assetlinks');
-  const response = await fetchImpl('https://pkt-notes.vercel.app/.well-known/assetlinks.json', {
+  const response = await fetchImpl('https://3bot-notes.vercel.app/.well-known/assetlinks.json', {
     redirect: 'error', signal: AbortSignal.timeout(15000), headers: { Accept: 'application/json' }
   });
   requireCheck(response.ok, `Unable to confirm live assetlinks (HTTP ${response.status})`);
