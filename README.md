@@ -8,7 +8,7 @@
 
 [![الموقع](https://img.shields.io/badge/الموقع-3bot--notes.vercel.app-765033?style=flat-square)](https://3bot-notes.vercel.app)
 [![الإصدار](https://img.shields.io/badge/الإصدار-1.1.1-f7e69a?style=flat-square&labelColor=765033)](package.json)
-[![CI](https://img.shields.io/github/actions/workflow/status/lla8ll/pocket-notes/pages.yml?branch=main&style=flat-square&label=CI)](https://github.com/lla8ll/3bot-notes/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/lla8ll/3bot-notes/pages.yml?branch=main&style=flat-square&label=CI)](https://github.com/lla8ll/3bot-notes/actions)
 [![PWA](https://img.shields.io/badge/PWA-قابل_للتثبيت-4c8bf5?style=flat-square)](https://3bot-notes.vercel.app)
 [![الخصوصية](https://img.shields.io/badge/البيانات-على_جهازك_فقط-2e7d32?style=flat-square)](https://3bot-notes.vercel.app/privacy.html)
 [![الترخيص](https://img.shields.io/badge/License-MIT-765033?style=flat-square)](LICENSE)
@@ -27,9 +27,9 @@
 - **يعمل دون اتصال:** بعد أول تحميل متصل، يعمل التطبيق كاملًا بلا شبكة ويمكن تثبيته على الشاشة الرئيسية.
 - **عربي وإنجليزي:** دعم كامل لاتجاه الكتابة التلقائي (RTL/LTR) داخل الملاحظات والعناوين.
 
-## لقطات من الموقع الحي
+## لقطات واجهة الدفتر
 
-تعرض هذه اللقطات الهوية الجديدة المنشورة على [الموقع الرسمي](https://3bot-notes.vercel.app)، والتُقطت في 24 ديسمبر 2026 باستخدام ملاحظات تجريبية فقط. يظهر الورق الأصفر المسطّر في الوضعين، فيما تتغيّر ألوان الغلاف والأدوات.
+التُقطت هذه اللقطات في 24 ديسمبر 2026 باستخدام ملاحظات تجريبية فقط، قبل إعادة التسمية إلى 3bot-notes؛ لذلك قد يظهر فيها الاسم أو الأيقونة السابقان، بينما تعرض واجهة الدفتر والورق الأصفر المسطّر في الوضعين. الموقع الرسمي الحالي هو [3bot-notes](https://3bot-notes.vercel.app).
 
 ### الجوال — واجهة بعرض 375 بكسل
 
@@ -97,7 +97,7 @@
 | الخط | Patrick Hand محلي عبر Fontsource (دون طلبات خارجية) |
 | التخزين | `localStorage` بمفتاح `classic-pocket-notes:v1` |
 | العمل دون اتصال | Service Worker مولّد من البناء ببصمة محتوى |
-| الاختبارات | 66 اختبارًا باستخدام Node.js و6 اختبارات توافق باستخدام Playwright وWebKit |
+| الاختبارات | اختبارات Node.js للمنطق والنشر، و6 اختبارات توافق باستخدام Playwright وWebKit |
 | النشر | Vercel (الإنتاج) + GitHub Pages اختياري |
 | أندرويد | Trusted Web Activity عبر Bubblewrap |
 
@@ -116,9 +116,9 @@ npm run dev
 | --- | --- |
 | `npm ci` | تثبيت الإصدارات المحددة في `package-lock.json` |
 | `npm run dev` | خادم التطوير (Vite) |
-| `npm test` | اختبارات منطق الملاحظات والتخزين والمشاركة وحاجز إصدار أندرويد وتباين الألوان والسمة (51) |
+| `npm test` | اختبارات منطق الملاحظات والتخزين والمشاركة وحاجز إصدار أندرويد وتباين الألوان والسمة |
 | `npm run build` | فحص TypeScript وبناء الواجهة وملف العمل دون اتصال داخل `dist/` |
-| `npm run test:build` | فحص ناتج البناء والمسارات والأيقونات وService Worker والأيقونة الرسمية والسياسة المحلية (15، يُنفَّذ بعد البناء) |
+| `npm run test:build` | فحص ناتج البناء والمسارات والأيقونات وService Worker والأيقونة الرسمية والسياسة المحلية (يُنفَّذ بعد البناء) |
 | `npm run check` | الاختبارات ثم البناء ثم اختبارات النشر |
 | `npm run test:webkit` | اختبار ناتج البناء على WebKit بإعدادات سطح المكتب والهاتف |
 | `npm run preview` | معاينة `dist/` عبر خادم محلي |
@@ -190,7 +190,7 @@ SECURITY.md / LICENSE      سياسة الإبلاغ الأمني وترخيص M
 
 ### GitHub Pages (اختياري)
 
-workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند الدفع إلى `main` أو فتح طلب سحب. النسخة البديلة متاحة حاليًا على [GitHub Pages](https://lla8ll.github.io/3bot-notes/)، ويُنشر إليها عند تفعيل المتغير `ENABLE_PAGES`. الموقع الرسمي الأساسي هو Vercel؛ **ملاحظات كل نطاق محفوظة على ذلك النطاق وحده**، ولا تنتقل تلقائيًا بينهما. استخدم زر Move للتصدير من النطاق القديم والاستيراد في النطاق المطلوب دون مسح أي بيانات. لإعادة تفعيل النشر إذا أُوقف لاحقًا:
+workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند الدفع إلى `main` أو فتح طلب سحب. بعد إعادة تسمية المستودع وتفعيل المتغير `ENABLE_PAGES`، تُنشر النسخة البديلة على [GitHub Pages](https://lla8ll.github.io/3bot-notes/). الموقع الرسمي الأساسي هو Vercel؛ **ملاحظات كل نطاق محفوظة على ذلك النطاق وحده**، ولا تنتقل تلقائيًا بينهما. استخدم زر Move للتصدير من النطاق القديم والاستيراد في النطاق المطلوب دون مسح أي بيانات. لإعادة تفعيل النشر إذا أُوقف لاحقًا:
 
 1. **Settings → Pages → Build and deployment → Source**: اختر **GitHub Actions**.
 2. **Settings → Secrets and variables → Actions → Variables**: أنشئ متغيرًا باسم `ENABLE_PAGES` وقيمة `true`.
@@ -200,7 +200,7 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 ## تطبيق أندرويد (TWA)
 
-يُبنى ملف APK عبر Trusted Web Activity (Bubblewrap). يبقى المضيف الأساسي للأندرويد `pkt-notes.vercel.app` عمدًا لحماية ملاحظات المستخدمين الحاليين، فيما العنوان العام الجديد `3bot-notes.vercel.app` يعمل بالتوازي. ملف `twa-manifest.json` يعرّف التطبيق (`com.threebot.pocketnotes`)، ويشغّل workflow ‏`.github/workflows/android-twa.yml` البناء يدويًا أو عند تغيير ملف تعريف TWA على `main`. تُطبَّع خانة إصدار Bubblewrap مؤقتًا داخل نسخة عمل البناء فقط، ويحتوي الناتج artifact باسم `pocket-notes-android-release` عند توفر بيانات التوقيع (أو `-debug` عند غيابها) على `app-release-signed.apk` للتثبيت المباشر و`app-release-bundle.aab` لمتجر Google Play مستقبلًا. البناء العادي لا ينشر إصدارًا.
+يُبنى ملف APK عبر Trusted Web Activity (Bubblewrap). يبقى المضيف الأساسي للأندرويد `pkt-notes.vercel.app` عمدًا لحماية ملاحظات المستخدمين الحاليين، فيما العنوان العام الجديد `3bot-notes.vercel.app` يعمل بالتوازي. ملف `twa-manifest.json` يعرّف التطبيق (`com.threebot.pocketnotes`)، ويشغّل workflow ‏`.github/workflows/android-twa.yml` البناء يدويًا أو عند تغيير ملف تعريف TWA على `main`. تُطبَّع خانة إصدار Bubblewrap مؤقتًا داخل نسخة عمل البناء فقط، ويحتوي الناتج artifact باسم `3bot-notes-android-release` عند توفر بيانات التوقيع (أو `-debug` عند غيابها) على `app-release-signed.apk` للتثبيت المباشر و`app-release-bundle.aab` لمتجر Google Play مستقبلًا. البناء العادي لا ينشر إصدارًا.
 
 يعيد البناء توليد مفتاح الإصدار الثابت بالطريقة الحتمية الحالية من سر `RELEASE_KEYSTORE_PASSWORD` مع `RELEASE_KEY_PASSWORD`؛ تغيير السر يغيّر هوية التوقيع، فلا تغيّره. تُنشر بصمة الشهادة في `public/.well-known/assetlinks.json` لتحقق الروابط وعرض TWA دون شريط عنوان عند نجاح التحقق. عند غياب بيانات التوقيع، يبقى البناء التجريبي artifact فقط ولا يُنشر مطلقًا.
 

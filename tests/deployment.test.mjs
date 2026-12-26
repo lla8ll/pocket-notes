@@ -223,7 +223,10 @@ test('offline navigation serves privacy and a branded 404 instead of the app she
 });
 
 
-test('approved brand original is exact and icon identity is consistent across web, PWA and TWA', async () => {
+test('historical and active brand originals are exact and icon identity is consistent across web, PWA and TWA', async () => {
+  const activeOriginal = await readFile('assets/branding/3bot-notes.jpg');
+  assert.equal(activeOriginal.length, 386544);
+  assert.equal(createHash('sha256').update(activeOriginal).digest('hex'), '01bb358cbe5e854e3d61cbfbc8e77e84b41a1a10ccecbee8205523535232469f');
   const original = await readFile('assets/branding/pocket-notes-original.png');
   assert.equal(createHash('sha256').update(original).digest('hex'), 'ce831f34a8f754798027b438df03cc48e1ba4b33962b27bc44354dcc77e2731c');
   assert.equal(original.readUInt32BE(16), 1254);
